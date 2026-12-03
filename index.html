@@ -114,7 +114,7 @@
             --accent-gold: #c5a059;
             --gold-light: #ecd8ad;
             --xmas-green: #165b33;
-            --xmas-green-glow: rgba(22, 91, 51, 0.35);
+            --xmas-green-bright: #2ea05b;
             --dark-color: #0b0b0b;
             --darker-color: #050505;
             --surface-color: #121212;
@@ -175,7 +175,7 @@
             background:
                 radial-gradient(42% 34% at 18% 24%, rgba(255, 30, 38, 0.14), transparent 68%),
                 radial-gradient(38% 32% at 84% 72%, rgba(197, 160, 89, 0.13), transparent 70%),
-                radial-gradient(34% 28% at 50% 45%, rgba(22, 91, 51, 0.11), transparent 72%),
+                radial-gradient(34% 28% at 50% 45%, rgba(22, 91, 51, 0.12), transparent 72%),
                 radial-gradient(30% 26% at 60% 6%, rgba(255, 30, 38, 0.07), transparent 72%);
             animation: ambientDrift 34s ease-in-out infinite alternate;
             will-change: transform;
@@ -205,7 +205,7 @@
             background: var(--darker-color);
         }
         ::-webkit-scrollbar-thumb {
-            background: linear-gradient(180deg, var(--primary-color), var(--accent-gold), var(--xmas-green));
+            background: linear-gradient(180deg, var(--primary-color), var(--accent-gold), var(--xmas-green-bright));
             border-radius: 10px;
             border: 2px solid var(--darker-color);
         }
@@ -227,7 +227,7 @@
             left: 0;
             height: 3px;
             width: 0%;
-            background: linear-gradient(90deg, var(--primary-color), var(--accent-gold), #2ea05b);
+            background: linear-gradient(90deg, var(--primary-color), var(--accent-gold), var(--xmas-green-bright));
             z-index: 1002;
             box-shadow: 0 0 12px rgba(255, 30, 38, 0.6);
         }
@@ -241,7 +241,7 @@
             height: 520px;
             margin: -260px 0 0 -260px;
             border-radius: 50%;
-            background: radial-gradient(circle, rgba(255, 30, 38, 0.16), rgba(197, 160, 89, 0.06) 45%, transparent 70%);
+            background: radial-gradient(circle, rgba(255, 30, 38, 0.15), rgba(197, 160, 89, 0.07) 45%, transparent 70%);
             pointer-events: none;
             z-index: 1;
             opacity: 0;
@@ -262,7 +262,7 @@
             width: 100%;
             top: 0;
             z-index: 1000;
-            border-bottom: 1px solid rgba(197, 160, 89, 0.18);
+            border-bottom: 1px solid rgba(197, 160, 89, 0.22);
             transition: background-color 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
         }
 
@@ -272,73 +272,55 @@
             border-bottom-color: rgba(255, 30, 38, 0.35);
         }
 
-        /* --- GUIRNALDA DE LUCES NAVIDEÑAS BAJO EL HEADER --- */
-        .xmas-lights {
+        /* --- GUIRNALDA NAVIDEÑA CON CABLE CATENARIO SVG --- */
+        .xmas-garland {
             position: absolute;
             top: 100%;
             left: 0;
             width: 100%;
-            height: 22px;
-            overflow: hidden;
+            height: 28px;
             pointer-events: none;
-            display: flex;
-            justify-content: space-around;
-            padding: 0 12px;
             z-index: 20;
+            overflow: visible;
         }
 
-        .xmas-lights::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 2px;
-            background: linear-gradient(90deg, transparent, rgba(22, 91, 51, 0.7), rgba(197, 160, 89, 0.5), rgba(22, 91, 51, 0.7), transparent);
+        .xmas-garland svg {
+            width: 100%;
+            height: 100%;
+            display: block;
+            overflow: visible;
         }
 
-        .xmas-bulb {
-            position: relative;
-            width: 7px;
-            height: 11px;
-            border-radius: 50% 50% 50% 50% / 35% 35% 65% 65%;
-            margin-top: 3px;
-            flex-shrink: 0;
-            animation: xmasTwinkle 2.6s ease-in-out infinite alternate;
+        .garland-wire {
+            fill: none;
+            stroke: rgba(212, 212, 216, 0.28);
+            stroke-width: 1.5;
         }
 
-        .xmas-bulb::before {
-            content: '';
-            position: absolute;
-            top: -3px;
-            left: 1.5px;
-            width: 4px;
-            height: 3px;
-            background: #27272a;
-            border-radius: 1px;
+        .garland-bulb {
+            transform-box: fill-box;
+            transform-origin: top center;
+            animation: bulbGlow 2.8s ease-in-out infinite alternate;
         }
 
-        .xmas-bulb:nth-child(3n+1) {
-            background: #ff2a32;
-            box-shadow: 0 2px 10px rgba(255, 30, 38, 0.85);
-            animation-delay: 0s;
+        .garland-bulb.b-red ellipse {
+            fill: #ff2a32;
+            filter: drop-shadow(0 2px 6px rgba(255, 42, 50, 0.9));
         }
 
-        .xmas-bulb:nth-child(3n+2) {
-            background: #f5d076;
-            box-shadow: 0 2px 10px rgba(245, 208, 118, 0.85);
-            animation-delay: 0.85s;
+        .garland-bulb.b-gold ellipse {
+            fill: #f7d57c;
+            filter: drop-shadow(0 2px 6px rgba(247, 213, 124, 0.9));
         }
 
-        .xmas-bulb:nth-child(3n+3) {
-            background: #27ae60;
-            box-shadow: 0 2px 10px rgba(39, 174, 96, 0.85);
-            animation-delay: 1.7s;
+        .garland-bulb.b-green ellipse {
+            fill: #2ecc71;
+            filter: drop-shadow(0 2px 6px rgba(46, 204, 113, 0.85));
         }
 
-        @keyframes xmasTwinkle {
-            0% { opacity: 0.38; transform: scale(0.92); }
-            100% { opacity: 1; transform: scale(1.06); }
+        @keyframes bulbGlow {
+            0% { opacity: 0.45; transform: rotate(-2.5deg) scale(0.95); }
+            100% { opacity: 1; transform: rotate(2.5deg) scale(1.06); }
         }
 
         /* --- LIENZO DE NIEVE GLOBAL --- */
@@ -530,7 +512,7 @@
             background:
                 radial-gradient(ellipse at 50% 8%, rgba(255, 30, 38, 0.22), transparent 58%),
                 radial-gradient(ellipse at 12% 92%, rgba(197, 160, 89, 0.16), transparent 55%),
-                radial-gradient(ellipse at 88% 85%, rgba(22, 91, 51, 0.18), transparent 55%),
+                radial-gradient(ellipse at 88% 85%, rgba(22, 91, 51, 0.2), transparent 55%),
                 linear-gradient(180deg, rgba(5, 5, 5, 0.42), rgba(5, 5, 5, 0.76));
         }
 
@@ -549,14 +531,14 @@
         .orb {
             position: absolute;
             border-radius: 50%;
-            filter: blur(70px);
+            filter: blur(75px);
             pointer-events: none;
         }
 
         .orb-red {
             width: 400px;
             height: 400px;
-            background: rgba(255, 30, 38, 0.3);
+            background: rgba(255, 30, 38, 0.28);
             top: 8%;
             right: -100px;
             animation: drift 17s ease-in-out infinite alternate;
@@ -569,6 +551,15 @@
             bottom: 4%;
             left: -90px;
             animation: drift 21s ease-in-out infinite alternate-reverse;
+        }
+
+        .orb-green {
+            width: 280px;
+            height: 280px;
+            background: rgba(22, 91, 51, 0.24);
+            top: 24%;
+            left: 10%;
+            animation: drift 24s ease-in-out infinite alternate;
         }
 
         @keyframes drift {
@@ -694,16 +685,15 @@
             animation: floatBadge 5.5s ease-in-out infinite;
         }
 
-        /* Gorro navideño SVG sobre la insignia */
         .santa-hat-badge {
             position: absolute;
-            top: -12px;
-            right: 8px;
-            width: 60px;
-            height: 60px;
+            top: -14px;
+            right: 6px;
+            width: 64px;
+            height: 64px;
             z-index: 4;
             pointer-events: none;
-            filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.65));
+            filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.7));
             animation: floatBadge 5.5s ease-in-out infinite;
         }
 
@@ -763,23 +753,23 @@
         .xmas-tag {
             display: inline-flex;
             align-items: center;
-            gap: 7px;
-            padding: 5px 14px;
+            gap: 8px;
+            padding: 6px 16px;
             margin-bottom: 14px;
             border-radius: 999px;
-            background: linear-gradient(90deg, rgba(22, 91, 51, 0.35), rgba(255, 30, 38, 0.28));
-            border: 1px solid rgba(197, 160, 89, 0.45);
+            background: linear-gradient(90deg, rgba(22, 91, 51, 0.42), rgba(255, 30, 38, 0.28));
+            border: 1px solid rgba(236, 216, 173, 0.5);
             font-family: var(--font-display);
             font-size: 0.66rem;
             font-weight: 700;
             letter-spacing: 2.2px;
             text-transform: uppercase;
             color: var(--gold-light);
-            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4), 0 0 18px rgba(197, 160, 89, 0.16);
         }
 
         .xmas-tag i {
-            color: #f5d076;
+            color: #f7d57c;
         }
 
         .hero h1 {
@@ -1475,7 +1465,7 @@
             left: 0;
             width: 100%;
             height: 3px;
-            background: linear-gradient(90deg, var(--primary-color), var(--accent-gold), var(--xmas-green));
+            background: linear-gradient(90deg, var(--primary-color), var(--accent-gold), var(--xmas-green-bright));
             transform: scaleX(0);
             transform-origin: left;
             transition: transform 0.55s var(--ease-out);
@@ -1573,6 +1563,161 @@
 
         .card-link:hover i {
             transform: translateX(5px);
+        }
+
+        /* --- BANNER ESPECIAL NAVIDAD: REGALA KENPO --- */
+        .gift-section {
+            max-width: 1200px;
+            margin: 12px auto 24px;
+            padding: 0 24px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .gift-card-banner {
+            background:
+                radial-gradient(circle at 88% 18%, rgba(22, 91, 51, 0.34), transparent 52%),
+                radial-gradient(circle at 12% 88%, rgba(255, 30, 38, 0.22), transparent 55%),
+                linear-gradient(145deg, #1b1817 0%, #101113 100%);
+            border: 1px solid rgba(197, 160, 89, 0.38);
+            border-radius: 22px;
+            padding: 40px 42px;
+            display: grid;
+            grid-template-columns: 1.25fr 0.75fr;
+            gap: 36px;
+            align-items: center;
+            box-shadow: 0 24px 58px rgba(0, 0, 0, 0.55);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .gift-card-banner::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary-color), var(--accent-gold), var(--xmas-green-bright));
+        }
+
+        .gift-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 14px;
+            border-radius: 999px;
+            background: rgba(22, 91, 51, 0.32);
+            border: 1px solid rgba(46, 160, 91, 0.45);
+            color: #9ae6b4;
+            font-family: var(--font-display);
+            font-size: 0.66rem;
+            font-weight: 700;
+            letter-spacing: 1.6px;
+            text-transform: uppercase;
+            margin-bottom: 14px;
+        }
+
+        .gift-content h3 {
+            font-size: clamp(1.35rem, 2.8vw, 2rem);
+            color: #fff;
+            line-height: 1.22;
+            margin-bottom: 12px;
+        }
+
+        .gift-content h3 span {
+            color: var(--gold-light);
+        }
+
+        .gift-content p {
+            color: #c9cdd4;
+            font-size: 0.96rem;
+            margin-bottom: 18px;
+            max-width: 58ch;
+        }
+
+        .gift-perks {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px 18px;
+            margin-bottom: 24px;
+            font-size: 0.84rem;
+            color: var(--gold-light);
+        }
+
+        .gift-perks li {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .gift-perks i {
+            color: var(--xmas-green-bright);
+        }
+
+        .gift-pass-visual {
+            background: linear-gradient(155deg, #241618 0%, #131514 55%, #17231c 100%);
+            border: 1px solid rgba(236, 216, 173, 0.45);
+            border-radius: 18px;
+            padding: 26px 24px;
+            position: relative;
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.6), inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+            transform: rotate(1.5deg);
+            transition: transform 0.4s var(--ease-out);
+        }
+
+        .gift-card-banner:hover .gift-pass-visual {
+            transform: rotate(0deg) translateY(-3px);
+        }
+
+        .pass-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-family: var(--font-display);
+            font-size: 0.64rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--accent-gold);
+            margin-bottom: 14px;
+        }
+
+        .pass-title {
+            font-family: var(--font-brush);
+            font-size: 2.3rem;
+            line-height: 1.1;
+            text-transform: none;
+            letter-spacing: 0.02em;
+            color: #fffaf0;
+            margin-bottom: 6px;
+        }
+
+        .pass-sub {
+            font-family: var(--font-display);
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 1.3px;
+            text-transform: uppercase;
+            color: #9ae6b4;
+            margin-bottom: 14px;
+        }
+
+        .pass-footer {
+            border-top: 1px dashed rgba(236, 216, 173, 0.3);
+            padding-top: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-family: var(--font-display);
+            font-size: 0.64rem;
+            letter-spacing: 1.4px;
+            color: var(--text-gray);
+        }
+
+        .pass-footer strong {
+            color: var(--gold-light);
         }
 
         /* --- HORARIOS --- */
@@ -2548,47 +2693,6 @@
             color: rgba(156, 163, 175, 0.75);
         }
 
-        @media (max-width: 720px) {
-            .creed-card {
-                padding: 36px 20px 24px;
-                border-radius: 18px;
-            }
-
-            .creed-quote {
-                font-size: 1rem;
-                line-height: 1.85;
-            }
-
-            .creed-final {
-                font-size: 1.1rem;
-            }
-
-            .creed-card::before,
-            .creed-card::after {
-                width: 52px;
-                height: 52px;
-            }
-
-            .creed-kanji {
-                font-size: 9rem;
-            }
-
-            .creed-actions {
-                flex-direction: column;
-                align-items: stretch;
-            }
-
-            .creed-actions .btn {
-                width: 100%;
-            }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            .creed-rings span:nth-child(2) {
-                animation: none;
-            }
-        }
-
         /* --- FEDERACIÓN --- */
         .ckf-section {
             background:
@@ -3203,7 +3307,7 @@
             text-decoration: underline;
         }
 
-        /* --- BOTÓN CONTROL DE NIEVE (DISCRETO) --- */
+        /* --- BOTÓN CONTROL DE NIEVE --- */
         .snow-toggle {
             position: fixed;
             bottom: 26px;
@@ -3569,9 +3673,17 @@
 
             .about-grid,
             .contact-grid,
-            .schedule-grid {
+            .schedule-grid,
+            .gift-card-banner {
                 grid-template-columns: 1fr;
                 gap: 40px;
+            }
+
+            .gift-pass-visual {
+                transform: rotate(0deg);
+                max-width: 440px;
+                margin: 0 auto;
+                width: 100%;
             }
 
             .about-visual {
@@ -3642,10 +3754,10 @@
             }
 
             .santa-hat-badge {
-                width: 48px;
-                height: 48px;
-                top: -10px;
-                right: 6px;
+                width: 52px;
+                height: 52px;
+                top: -12px;
+                right: 4px;
             }
 
             .hero-eyebrow {
@@ -3689,6 +3801,10 @@
                 font-size: 0.76rem;
                 padding: 0 16px;
                 letter-spacing: 0.2em;
+            }
+
+            .gift-card-banner {
+                padding: 28px 20px;
             }
 
             .about-img {
@@ -3886,14 +4002,53 @@
                 white-space: normal;
                 text-align: center;
             }
+
+            .creed-card {
+                padding: 36px 20px 24px;
+                border-radius: 18px;
+            }
+
+            .creed-quote {
+                font-size: 1rem;
+                line-height: 1.85;
+            }
+
+            .creed-final {
+                font-size: 1.1rem;
+            }
+
+            .creed-card::before,
+            .creed-card::after {
+                width: 52px;
+                height: 52px;
+            }
+
+            .creed-kanji {
+                font-size: 9rem;
+            }
+
+            .creed-actions {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .creed-actions .btn {
+                width: 100%;
+            }
         }
 
+        @media (prefers-reduced-motion: reduce) {
+            .creed-rings span:nth-child(2),
+            .garland-bulb {
+                animation: none;
+            }
+        }
     </style>
     <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
 
-    <!-- LIENZO DE NIEVE NAVIDEÑA -->
+    <!-- LIENZO DE NIEVE NAVIDEÑA EN CAPAS -->
     <canvas id="snowCanvas" aria-hidden="true"></canvas>
 
     <!-- BARRA DE PROGRESO SUPERIOR -->
@@ -3933,8 +4088,8 @@
             </button>
         </div>
 
-        <!-- GUIRNALDA NAVIDEÑA SUTIL -->
-        <div class="xmas-lights" id="xmasLights" aria-hidden="true"></div>
+        <!-- GUIRNALDA NAVIDEÑA CON CABLE CATENARIO SVG -->
+        <div class="xmas-garland" id="xmasGarland" aria-hidden="true"></div>
     </header>
 
     <main>
@@ -3945,6 +4100,7 @@
             <div class="hero-orbs" aria-hidden="true">
                 <span class="orb orb-red"></span>
                 <span class="orb orb-gold"></span>
+                <span class="orb orb-green"></span>
             </div>
             <div class="hero-kanji" aria-hidden="true">拳法</div>
             <canvas id="heroParticles" aria-hidden="true"></canvas>
@@ -3953,12 +4109,22 @@
                 <div class="hero-emblem">
                     <span class="emblem-ring" aria-hidden="true"></span>
                     <span class="emblem-ring ring2" aria-hidden="true"></span>
-                    <!-- Gorro navideño SVG sobre la insignia -->
-                    <svg class="santa-hat-badge" viewBox="0 0 80 80" aria-hidden="true">
-                        <path d="M18 46 C22 18, 48 10, 66 26 C56 26, 48 34, 48 46 Z" fill="#d41119"/>
-                        <path d="M18 46 C26 24, 42 16, 56 22 C44 24, 34 33, 32 46 Z" fill="#ff1e26"/>
-                        <rect x="13" y="43" width="38" height="10" rx="5" transform="rotate(-12 32 48)" fill="#f3f4f6"/>
-                        <circle cx="67" cy="27" r="6.5" fill="#ffffff"/>
+                    <!-- Gorro navideño SVG con degradado y borde dorado sutil -->
+                    <svg class="santa-hat-badge" viewBox="0 0 84 84" aria-hidden="true">
+                        <defs>
+                            <linearGradient id="hatRed" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#ff2e36"/>
+                                <stop offset="100%" stop-color="#9e0b12"/>
+                            </linearGradient>
+                            <linearGradient id="hatFur" x1="0%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" stop-color="#ffffff"/>
+                                <stop offset="100%" stop-color="#d8dce3"/>
+                            </linearGradient>
+                        </defs>
+                        <path d="M18 48 C22 18, 50 9, 69 27 C58 27, 49 35, 49 48 Z" fill="url(#hatRed)"/>
+                        <path d="M22 46 C28 24, 44 16, 58 22" fill="none" stroke="rgba(236, 216, 173, 0.5)" stroke-width="1.2" stroke-linecap="round"/>
+                        <rect x="13" y="44" width="40" height="11" rx="5.5" transform="rotate(-12 33 49)" fill="url(#hatFur)"/>
+                        <circle cx="70" cy="28" r="7" fill="url(#hatFur)"/>
                     </svg>
                     <img src="Insignia.png" alt="Insignia oficial ILKKS" fetchpriority="high" decoding="async">
                 </div>
@@ -4121,6 +4287,42 @@
             </div>
         </section>
 
+        <!-- BANNER ESPECIAL NAVIDAD: REGALA DISCIPLINA -->
+        <section class="gift-section reveal" aria-label="Especial de Navidad">
+            <div class="gift-card-banner">
+                <div class="gift-content">
+                    <span class="gift-badge"><i class="fas fa-gift" aria-hidden="true"></i> Especial Navidad · Cupos Limitados</span>
+                    <h3>Esta Navidad, regala <span>confianza y disciplina</span></h3>
+                    <p>Sorprende a tus hijos, pareja o a ti mismo con un pase de entrenamiento en Kenpo Karate. Un regalo que fortalece el cuerpo, la seguridad personal y el carácter para todo el año.</p>
+                    <ul class="gift-perks">
+                        <li><i class="fas fa-check-circle" aria-hidden="true"></i> Clase de prueba sin costo</li>
+                        <li><i class="fas fa-check-circle" aria-hidden="true"></i> Sin experiencia previa</li>
+                        <li><i class="fas fa-check-circle" aria-hidden="true"></i> Todas las edades</li>
+                    </ul>
+                    <a href="https://api.whatsapp.com/send?phone=56932291414&text=Hola%2C%20me%20interesa%20el%20Pase%20Navide%C3%B1o%20para%20entrenar%20Kenpo%20Karate."
+                       target="_blank" rel="noopener noreferrer" class="btn">
+                        <i class="fab fa-whatsapp" aria-hidden="true"></i> Solicitar Pase Navideño
+                    </a>
+                </div>
+
+                <div class="gift-pass-visual" aria-hidden="true">
+                    <div class="pass-top">
+                        <span>Pase Oficial · ILKKS</span>
+                        <i class="fas fa-snowflake"></i>
+                    </div>
+                    <div class="pass-title">Regala Kenpo</div>
+                    <div class="pass-sub">Edición Especial Navidad · Huechuraba</div>
+                    <p style="font-size: 0.82rem; color: #cbd0d6; margin-bottom: 16px; line-height: 1.5;">
+                        Válido para niños, jóvenes y adultos en Sede Valle Verde (Av. El Sauce 1850).
+                    </p>
+                    <div class="pass-footer">
+                        <span>Respaldo CKF · IVKS</span>
+                        <strong>FELICES FIESTAS</strong>
+                    </div>
+                </div>
+            </div>
+        </section>
+
         <!-- HORARIOS -->
         <section id="horarios" class="section-full schedule-section">
             <div class="schedule-kanji" aria-hidden="true">時間</div>
@@ -4235,36 +4437,36 @@
                 </div>
 
                 <div class="timeline reveal" id="timeline">
-                        <div class="tl-item" style="--i: 0;">
-                            <span class="tl-year">2013</span>
-                            <h4>Los inicios en el Kenpo</h4>
-                            <p>Mi camino en el arte marcial comenzó en septiembre de 2013, cuando ingresé a la escuela Dojo MASS, en su sede de Independencia. Desde entonces mantengo un compromiso constante con la disciplina, el aprendizaje y la superación personal.</p>
-                        </div>
-                        <div class="tl-item" style="--i: 1;">
-                            <span class="tl-year">2021</span>
-                            <h4>Cinturón Café, Monitor y fundación de filial</h4>
-                            <p>Me trasladé a la sede Dojo MASS Lo Prado, donde alcancé los tres grados de Cinturón Café y obtuve el Grado de Monitor. Ese mismo año fundé la filial Dojo MASS Huechuraba, consolidada posteriormente en la Villa René Escauriza.</p>
-                        </div>
-                        <div class="tl-item" style="--i: 2;">
-                            <span class="tl-year">2023</span>
-                            <h4>Formación continua</h4>
-                            <p>Continué mi formación bajo la guía del Maestro René Huaquimil, profundizando en la técnica y la enseñanza del sistema.</p>
-                        </div>
-                        <div class="tl-item" style="--i: 3;">
-                            <span class="tl-year">Marzo 2025</span>
-                            <h4>Cinturón Negro 1er Dan</h4>
-                            <p>Culminé este proceso formativo obteniendo el Cinturón Negro 1er Dan, un paso más en el camino marcial.</p>
-                        </div>
-                        <div class="tl-item" style="--i: 4;">
-                            <span class="tl-year">Septiembre 2025</span>
-                            <h4>Nace ILKKS</h4>
-                            <p>Me integré formalmente a la CKF y a la escuela del Maestro Roberto Vidal (8º Dan). Esta transición dio origen a nuestro nuevo dojo: International Lagos Kenpo Karate Studio (ILKKS).</p>
-                        </div>
-                        <div class="tl-item" style="--i: 5;">
-                            <span class="tl-year">Hoy</span>
-                            <h4>Docencia en Valle Verde</h4>
-                            <p>Desarrollo mi labor docente en ILKKS, sede Valle Verde (Av. El Sauce 1850, Huechuraba), continuando la transmisión de la filosofía y práctica del Kenpo a las nuevas generaciones.</p>
-                        </div>
+                    <div class="tl-item" style="--i: 0;">
+                        <span class="tl-year">2013</span>
+                        <h4>Los inicios en el Kenpo</h4>
+                        <p>Mi camino en el arte marcial comenzó en septiembre de 2013, cuando ingresé a la escuela Dojo MASS, en su sede de Independencia. Desde entonces mantengo un compromiso constante con la disciplina, el aprendizaje y la superación personal.</p>
+                    </div>
+                    <div class="tl-item" style="--i: 1;">
+                        <span class="tl-year">2021</span>
+                        <h4>Cinturón Café, Monitor y fundación de filial</h4>
+                        <p>Me trasladé a la sede Dojo MASS Lo Prado, donde alcancé los tres grados de Cinturón Café y obtuve el Grado de Monitor. Ese mismo año fundé la filial Dojo MASS Huechuraba, consolidada posteriormente en la Villa René Escauriza.</p>
+                    </div>
+                    <div class="tl-item" style="--i: 2;">
+                        <span class="tl-year">2023</span>
+                        <h4>Formación continua</h4>
+                        <p>Continué mi formación bajo la guía del Maestro René Huaquimil, profundizando en la técnica y la enseñanza del sistema.</p>
+                    </div>
+                    <div class="tl-item" style="--i: 3;">
+                        <span class="tl-year">Marzo 2025</span>
+                        <h4>Cinturón Negro 1er Dan</h4>
+                        <p>Culminé este proceso formativo obteniendo el Cinturón Negro 1er Dan, un paso más en el camino marcial.</p>
+                    </div>
+                    <div class="tl-item" style="--i: 4;">
+                        <span class="tl-year">Septiembre 2025</span>
+                        <h4>Nace ILKKS</h4>
+                        <p>Me integré formalmente a la CKF y a la escuela del Maestro Roberto Vidal (8º Dan). Esta transición dio origen a nuestro nuevo dojo: International Lagos Kenpo Karate Studio (ILKKS).</p>
+                    </div>
+                    <div class="tl-item" style="--i: 5;">
+                        <span class="tl-year">Hoy</span>
+                        <h4>Docencia en Valle Verde</h4>
+                        <p>Desarrollo mi labor docente en ILKKS, sede Valle Verde (Av. El Sauce 1850, Huechuraba), continuando la transmisión de la filosofía y práctica del Kenpo a las nuevas generaciones.</p>
+                    </div>
                 </div>
             </div>
         </section>
@@ -4615,32 +4817,102 @@
             const yearEl = $('#year');
             if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-            /* ---------- GUIRNALDA DE LUCES NAVIDEÑAS ---------- */
-            const xmasLights = $('#xmasLights');
-            if (xmasLights) {
-                const buildLights = () => {
-                    const count = Math.max(12, Math.floor(window.innerWidth / 54));
-                    xmasLights.innerHTML = '';
-                    for (let i = 0; i < count; i++) {
-                        const bulb = document.createElement('span');
-                        bulb.className = 'xmas-bulb';
-                        xmasLights.appendChild(bulb);
+            /* ---------- GUIRNALDA DE LUCES CON CABLE CATENARIO SVG ---------- */
+            const garlandEl = $('#xmasGarland');
+            if (garlandEl) {
+                const buildGarland = () => {
+                    const w = window.innerWidth;
+                    const h = 28;
+                    const segments = Math.max(6, Math.round(w / 140));
+                    const segW = w / segments;
+                    const colors = ['b-red', 'b-gold', 'b-green'];
+
+                    let pathD = 'M 0 2';
+                    let bulbsSvg = '';
+                    let bulbIdx = 0;
+
+                    for (let i = 0; i < segments; i++) {
+                        const x0 = i * segW;
+                        const x2 = (i + 1) * segW;
+                        const cx = x0 + segW / 2;
+                        const cy = 15;
+                        pathD += ` Q ${cx} ${cy}, ${x2} 2`;
+
+                        [0.33, 0.67].forEach(t => {
+                            const bx = (1 - t) * (1 - t) * x0 + 2 * (1 - t) * t * cx + t * t * x2;
+                            const by = (1 - t) * (1 - t) * 2 + 2 * (1 - t) * t * cy + t * t * 2;
+                            const cls = colors[bulbIdx % colors.length];
+                            const delay = ((bulbIdx % 5) * 0.45).toFixed(2);
+                            bulbsSvg += `
+                                <g class="garland-bulb ${cls}" style="animation-delay:${delay}s">
+                                    <rect x="${(bx - 2).toFixed(1)}" y="${by.toFixed(1)}" width="4" height="3" rx="0.8" fill="#27272a"/>
+                                    <ellipse cx="${bx.toFixed(1)}" cy="${(by + 7.5).toFixed(1)}" rx="3.3" ry="5.2"/>
+                                </g>`;
+                            bulbIdx++;
+                        });
                     }
+
+                    garlandEl.innerHTML = `
+                        <svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none">
+                            <path class="garland-wire" d="${pathD}"/>
+                            ${bulbsSvg}
+                        </svg>`;
                 };
-                buildLights();
-                window.addEventListener('resize', buildLights);
+                buildGarland();
+                window.addEventListener('resize', buildGarland);
             }
 
-            /* ---------- NIEVE NAVIDEÑA GLOBAL ---------- */
+            /* ---------- NIEVE NAVIDEÑA EN CAPAS + CHISPAS DORADAS ---------- */
             const snowCanvas = $('#snowCanvas');
             const snowToggle = $('#snowToggle');
+            let spawnFestiveBurst = () => {};
+
             if (snowCanvas) {
                 const sCtx = snowCanvas.getContext('2d');
                 let sWidth = 0;
                 let sHeight = 0;
                 let flakes = [];
+                let bursts = [];
+                let mouseWind = 0;
                 let snowEnabled = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
                 let snowRaf = null;
+
+                window.addEventListener('mousemove', (e) => {
+                    mouseWind = ((e.clientX / Math.max(1, sWidth)) - 0.5) * 0.9;
+                }, { passive: true });
+
+                spawnFestiveBurst = (x, y) => {
+                    if (!snowEnabled) return;
+                    const palette = ['247, 213, 124', '255, 250, 240', '255, 46, 54'];
+                    for (let i = 0; i < 22; i++) {
+                        const angle = (Math.PI * 2 * i) / 22 + Math.random() * 0.2;
+                        const speed = Math.random() * 3.2 + 1.2;
+                        bursts.push({
+                            x,
+                            y,
+                            vx: Math.cos(angle) * speed,
+                            vy: Math.sin(angle) * speed - 1.2,
+                            r: Math.random() * 2.4 + 1.1,
+                            life: 1,
+                            color: palette[i % palette.length]
+                        });
+                    }
+                };
+
+                function drawCrystalFlake(ctx, x, y, r, alpha) {
+                    ctx.save();
+                    ctx.translate(x, y);
+                    ctx.strokeStyle = `rgba(255, 250, 240, ${alpha})`;
+                    ctx.lineWidth = 0.9;
+                    for (let i = 0; i < 3; i++) {
+                        ctx.rotate(Math.PI / 3);
+                        ctx.beginPath();
+                        ctx.moveTo(-r, 0);
+                        ctx.lineTo(r, 0);
+                        ctx.stroke();
+                    }
+                    ctx.restore();
+                }
 
                 function resizeSnow() {
                     const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -4650,39 +4922,66 @@
                     snowCanvas.height = Math.floor(sHeight * dpr);
                     sCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-                    const count = sWidth < 768 ? 36 : 75;
-                    flakes = Array.from({ length: count }, () => ({
-                        x: Math.random() * sWidth,
-                        y: Math.random() * sHeight,
-                        r: Math.random() * 2.4 + 0.9,
-                        speedY: Math.random() * 0.9 + 0.35,
-                        drift: Math.random() * 0.6 - 0.3,
-                        phase: Math.random() * Math.PI * 2,
-                        alpha: Math.random() * 0.55 + 0.2
-                    }));
+                    const count = sWidth < 768 ? 38 : 80;
+                    flakes = Array.from({ length: count }, (_, idx) => {
+                        const layer = idx % 3;
+                        return {
+                            x: Math.random() * sWidth,
+                            y: Math.random() * sHeight,
+                            r: layer === 2 ? Math.random() * 2.2 + 2.4 : (layer === 1 ? Math.random() * 1.4 + 1.3 : Math.random() * 0.9 + 0.7),
+                            speedY: layer === 2 ? Math.random() * 0.85 + 0.65 : (layer === 1 ? Math.random() * 0.55 + 0.35 : Math.random() * 0.3 + 0.18),
+                            drift: Math.random() * 0.4 - 0.2,
+                            phase: Math.random() * Math.PI * 2,
+                            alpha: layer === 2 ? 0.68 : (layer === 1 ? 0.42 : 0.24),
+                            crystal: layer === 2 && idx % 6 === 0,
+                            layer
+                        };
+                    });
                 }
 
                 function renderSnow() {
                     if (!snowEnabled) return;
                     sCtx.clearRect(0, 0, sWidth, sHeight);
+
                     for (let i = 0; i < flakes.length; i++) {
                         const f = flakes[i];
-                        f.phase += 0.015;
+                        f.phase += 0.014;
                         f.y += f.speedY;
-                        f.x += f.drift + Math.sin(f.phase) * 0.35;
+                        f.x += f.drift + Math.sin(f.phase) * 0.3 + mouseWind * (f.layer + 1) * 0.28;
 
-                        if (f.y > sHeight + 8) {
-                            f.y = -8;
+                        if (f.y > sHeight + 10) {
+                            f.y = -10;
                             f.x = Math.random() * sWidth;
                         }
-                        if (f.x > sWidth + 8) f.x = -8;
-                        if (f.x < -8) f.x = sWidth + 8;
+                        if (f.x > sWidth + 10) f.x = -10;
+                        if (f.x < -10) f.x = sWidth + 10;
 
+                        if (f.crystal) {
+                            drawCrystalFlake(sCtx, f.x, f.y, f.r + 1.2, f.alpha);
+                        } else {
+                            sCtx.beginPath();
+                            sCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+                            sCtx.fillStyle = `rgba(255, 250, 240, ${f.alpha})`;
+                            sCtx.fill();
+                        }
+                    }
+
+                    for (let i = bursts.length - 1; i >= 0; i--) {
+                        const b = bursts[i];
+                        b.x += b.vx;
+                        b.y += b.vy;
+                        b.vy += 0.06;
+                        b.life -= 0.022;
+                        if (b.life <= 0) {
+                            bursts.splice(i, 1);
+                            continue;
+                        }
                         sCtx.beginPath();
-                        sCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-                        sCtx.fillStyle = `rgba(255, 250, 240, ${f.alpha})`;
+                        sCtx.arc(b.x, b.y, b.r * b.life, 0, Math.PI * 2);
+                        sCtx.fillStyle = `rgba(${b.color}, ${b.life})`;
                         sCtx.fill();
                     }
+
                     snowRaf = requestAnimationFrame(renderSnow);
                 }
 
@@ -4697,12 +4996,13 @@
                 }
 
                 if (snowToggle) {
-                    snowToggle.addEventListener('click', () => {
+                    snowToggle.addEventListener('click', (e) => {
                         snowEnabled = !snowEnabled;
                         snowCanvas.classList.toggle('snow-hidden', !snowEnabled);
                         snowToggle.classList.toggle('off', !snowEnabled);
                         if (snowEnabled) {
                             renderSnow();
+                            spawnFestiveBurst(e.clientX, e.clientY);
                         } else if (snowRaf) {
                             cancelAnimationFrame(snowRaf);
                             sCtx.clearRect(0, 0, sWidth, sHeight);
@@ -4788,11 +5088,12 @@
                     });
                 };
 
-                creedRecite.addEventListener('click', () => {
+                creedRecite.addEventListener('click', (e) => {
                     if (creedAutoTimer) {
                         clearTimeout(creedAutoTimer);
                         creedAutoTimer = null;
                     }
+                    spawnFestiveBurst(e.clientX, e.clientY);
                     playCreed();
                 });
 
@@ -5027,10 +5328,10 @@
                 let rafId = null;
                 let running = false;
 
-                const colors = ['255, 30, 38', '197, 160, 89', '255, 250, 240'];
+                const colors = ['255, 30, 38', '197, 160, 89', '255, 250, 240', '46, 160, 91'];
 
                 function buildParticles() {
-                    const count = window.innerWidth < 768 ? 20 : 42;
+                    const count = window.innerWidth < 768 ? 20 : 44;
                     particles = [];
                     for (let i = 0; i < count; i++) {
                         particles.push({
@@ -5139,8 +5440,8 @@
                 });
             }
 
-            /* ---------- CUENTA REGRESA A LA PRÓXIMA CLASE ---------- */
-            const CLASS_DAYS = [1, 3]; // Lunes y miércoles
+            /* ---------- CUENTA REGRESIVA A LA PRÓXIMA CLASE ---------- */
+            const CLASS_DAYS = [1, 3];
             const cdDay = $('#cdDay');
             const cdNote = $('#cdNote');
             const cdKicker = $('#cdKicker');
@@ -5220,8 +5521,9 @@
             }
 
             if (copyBtn) {
-                copyBtn.addEventListener('click', async () => {
+                copyBtn.addEventListener('click', async (e) => {
                     const phone = '+56 9 3229 1414';
+                    spawnFestiveBurst(e.clientX, e.clientY);
                     try {
                         await navigator.clipboard.writeText(phone);
                         showToast('Número copiado: ' + phone);
