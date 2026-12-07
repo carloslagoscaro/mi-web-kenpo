@@ -5981,16 +5981,7 @@
                                         </ul>
                                     </div>
 
-                                    <div class="belt-block">
-                                        <div class="belt-block-head">
-                                            <h4><i class="fas fa-book-open" aria-hidden="true"></i> Teoría</h4>
-                                        </div>
-                                        <ul class="program-list" id="theoryList">
-                                            <li data-theory="0"><i class="fas fa-circle-dot" aria-hidden="true"></i><span>Significado de la Insignia</span></li>
-                                            <li data-theory="1"><i class="fas fa-circle-dot" aria-hidden="true"></i><span>¿Qué enseña Short Form I?</span></li>
-                                            <li data-theory="2"><i class="fas fa-circle-dot" aria-hidden="true"></i><span>¿Qué contiene Short Form I?</span></li>
-                                        </ul>
-                                    </div>
+
                                 </div>
                             </div>
                         </div>
@@ -7206,9 +7197,9 @@
                                 </div>
                                 ${renderTechniques(belt)}
                             </div>
-                            ${setsHTML || theoryHTML ? `<div class="belt-detail-side">
+                            ${setsHTML ? `<div class="belt-detail-side">
                                 ${setsHTML ? `<div class="belt-block"><div class="belt-block-head"><h4><i class="fas fa-layer-group" aria-hidden="true"></i> Sets y Formas</h4></div>${setsHTML}</div>` : ''}
-                                ${theoryHTML ? `<div class="belt-block"><div class="belt-block-head"><h4><i class="fas fa-book-open" aria-hidden="true"></i> Teoría</h4></div>${theoryHTML}</div>` : ''}
+                                
                             </div>` : ''}
                         </div>
                         ${belt.note ? `<p class="belt-note"><i class="fas fa-circle-info" aria-hidden="true"></i> <span>${belt.note}</span></p>` : ''}
@@ -7342,15 +7333,7 @@
                         });
                     });
                     belt.theory.forEach((item, index) => {
-                        searchIndex.push({
-                            beltId: belt.id,
-                            kind: 'theory',
-                            index,
-                            title: item,
-                            subtitle: belt.name,
-                            type: 'Teoría',
-                            haystack: normalizeText(item)
-                        });
+                        // Theory section removed from program display
                     });
                 });
 
