@@ -3648,6 +3648,7 @@
             .nav-links.active li:nth-child(8) { transition-delay: 0.33s; }
             .nav-links.active li:nth-child(9) { transition-delay: 0.37s; }
             .nav-links.active li:nth-child(10) { transition-delay: 0.41s; }
+            .nav-links.active li:nth-child(11) { transition-delay: 0.45s; }
 
             .nav-links a {
                 display: block;
@@ -3665,6 +3666,24 @@
                 display: inline-block;
                 margin: 16px 0 6px;
                 padding: 13px 28px;
+            }
+
+            @media (max-height: 760px) {
+                .nav-links {
+                    justify-content: flex-start;
+                    padding-top: 78px;
+                    padding-bottom: 28px;
+                }
+
+                .nav-links a {
+                    padding: 12px 0;
+                    font-size: 0.96rem;
+                }
+
+                .nav-links .nav-cta {
+                    margin: 14px 0 4px;
+                    padding: 12px 26px;
+                }
             }
 
             body.menu-open {
@@ -4043,6 +4062,1247 @@
                 animation: none;
             }
         }
+
+        /* ============================================================
+           PROGRAMA TÉCNICO · SISTEMA DE GRADOS
+        ============================================================ */
+        .visually-hidden {
+            position: absolute !important;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0 0 0 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        .program-section {
+            background:
+                radial-gradient(ellipse 55% 45% at 88% 4%, rgba(197, 160, 89, 0.1), transparent 70%),
+                radial-gradient(ellipse 48% 42% at 6% 96%, rgba(255, 30, 38, 0.07), transparent 70%),
+                linear-gradient(180deg, rgba(255, 255, 255, 0.016), transparent 24%);
+            border-top: 1px solid rgba(197, 160, 89, 0.14);
+            border-bottom: 1px solid rgba(197, 160, 89, 0.14);
+        }
+
+        .program-kanji {
+            position: absolute;
+            top: 26px;
+            right: -18px;
+            font-family: var(--font-brush);
+            font-size: clamp(10rem, 22vw, 21rem);
+            line-height: 1;
+            color: rgba(255, 255, 255, 0.022);
+            pointer-events: none;
+            user-select: none;
+            z-index: 0;
+        }
+
+        .program-explorer {
+            position: relative;
+            z-index: 2;
+            padding: 26px;
+            border: 1px solid rgba(197, 160, 89, 0.24);
+            border-radius: 22px;
+            background:
+                linear-gradient(170deg, rgba(255, 255, 255, 0.036), rgba(255, 255, 255, 0.012) 45%, rgba(0, 0, 0, 0.15)),
+                rgba(10, 10, 12, 0.55);
+            box-shadow: 0 34px 80px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+
+        .program-toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            padding-bottom: 20px;
+            margin-bottom: 22px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .program-search {
+            position: relative;
+            flex: 1 1 480px;
+            max-width: 620px;
+        }
+
+        .program-search > i {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--accent-gold);
+            font-size: 0.88rem;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        .program-search input {
+            width: 100%;
+            padding: 14px 46px 14px 44px;
+            background: rgba(255, 255, 255, 0.035);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            color: #fff;
+            font-family: var(--font-body);
+            font-size: 0.89rem;
+            transition: border-color 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .program-search input::placeholder {
+            color: #71717a;
+        }
+
+        .program-search input::-webkit-search-cancel-button {
+            -webkit-appearance: none;
+            appearance: none;
+        }
+
+        .program-search input:focus {
+            outline: none;
+            border-color: rgba(197, 160, 89, 0.65);
+            background: rgba(255, 255, 255, 0.055);
+            box-shadow: 0 0 0 4px rgba(197, 160, 89, 0.1);
+        }
+
+        .program-noscript {
+            display: flex;
+            align-items: flex-start;
+            gap: 9px;
+            margin: 0 0 18px;
+            padding: 12px 14px;
+            border: 1px solid rgba(197, 160, 89, 0.3);
+            border-radius: 10px;
+            background: rgba(197, 160, 89, 0.08);
+            font-size: 0.78rem;
+            line-height: 1.55;
+            color: var(--gold-light);
+        }
+
+        .program-noscript i {
+            margin-top: 3px;
+            color: var(--accent-gold);
+            flex: 0 0 auto;
+        }
+
+        .program-search-clear {
+            position: absolute;
+            right: 9px;
+            top: 50%;
+            transform: translateY(-50%);
+            display: grid;
+            place-items: center;
+            width: 28px;
+            height: 28px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.06);
+            color: var(--text-gray);
+            font-size: 0.72rem;
+            cursor: pointer;
+            transition: color 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+        }
+
+        .program-search-clear:hover {
+            color: var(--accent-gold);
+            border-color: rgba(197, 160, 89, 0.45);
+            background: rgba(197, 160, 89, 0.1);
+        }
+
+        .program-search-clear[hidden],
+        .program-search-results[hidden] {
+            display: none;
+        }
+
+        .program-search-results {
+            position: absolute;
+            top: calc(100% + 8px);
+            left: 0;
+            right: 0;
+            z-index: 40;
+            display: flex;
+            flex-direction: column;
+            max-height: 380px;
+            overflow: hidden;
+            border: 1px solid rgba(197, 160, 89, 0.38);
+            border-radius: 14px;
+            background: #0f0f12;
+            box-shadow: 0 26px 55px rgba(0, 0, 0, 0.75);
+        }
+
+        .search-summary {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 9px 14px;
+            margin: 0;
+            border-bottom: 1px solid var(--border-color);
+            font-family: var(--font-display);
+            font-size: 0.62rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--accent-gold);
+        }
+
+        .search-summary span:last-child {
+            color: var(--text-gray);
+            font-weight: 600;
+            letter-spacing: 0.06em;
+        }
+
+        .search-list {
+            overflow-y: auto;
+            padding: 6px;
+            scrollbar-width: thin;
+            scrollbar-color: rgba(197, 160, 89, 0.55) rgba(255, 255, 255, 0.04);
+        }
+
+        .search-list::-webkit-scrollbar {
+            width: 7px;
+        }
+
+        .search-list::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.04);
+        }
+
+        .search-list::-webkit-scrollbar-thumb {
+            background: rgba(197, 160, 89, 0.55);
+            border-radius: 4px;
+        }
+
+        .search-result {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            width: 100%;
+            padding: 9px 10px;
+            border: 1px solid transparent;
+            border-radius: 9px;
+            background: transparent;
+            color: inherit;
+            font-family: inherit;
+            text-align: left;
+            cursor: pointer;
+            transition: background-color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .search-result:hover,
+        .search-result:focus-visible {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(197, 160, 89, 0.3);
+        }
+
+        .s-dot {
+            flex: 0 0 auto;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--belt);
+            box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.08), 0 0 8px color-mix(in srgb, var(--belt) 60%, transparent);
+        }
+
+        .s-meta {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            min-width: 0;
+            gap: 1px;
+        }
+
+        .s-title {
+            font-family: var(--font-display);
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #fff;
+            line-height: 1.3;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .s-sub {
+            font-size: 0.68rem;
+            color: var(--text-gray);
+            line-height: 1.35;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .s-type {
+            flex: 0 0 auto;
+            padding: 2px 6px;
+            border: 1px solid rgba(197, 160, 89, 0.3);
+            border-radius: 4px;
+            font-family: var(--font-display);
+            font-size: 0.52rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--accent-gold);
+        }
+
+        .search-empty {
+            margin: 0;
+            padding: 18px 14px;
+            text-align: center;
+            font-size: 0.8rem;
+            color: var(--text-gray);
+        }
+
+        .program-hint {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin: 0;
+            font-size: 0.76rem;
+            color: var(--text-gray);
+            flex-shrink: 0;
+        }
+
+        .program-hint i {
+            color: var(--accent-gold);
+            font-size: 0.8rem;
+        }
+
+        .program-layout {
+            display: grid;
+            grid-template-columns: 410px minmax(0, 1fr);
+            gap: 24px;
+            align-items: start;
+        }
+
+        .belt-rail-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 0 3px;
+            margin-bottom: 10px;
+            font-family: var(--font-display);
+            font-size: 0.6rem;
+            font-weight: 700;
+            letter-spacing: 0.13em;
+            text-transform: uppercase;
+            color: var(--text-gray);
+        }
+
+        .belt-rail-head i {
+            color: var(--accent-gold);
+            margin-right: 5px;
+        }
+
+        .belt-rail-head span:last-child {
+            color: var(--accent-gold);
+        }
+
+        .belt-picker {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 9px;
+        }
+
+        .belt-picker::-webkit-scrollbar {
+            height: 6px;
+        }
+
+        .belt-picker::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.04);
+            border-radius: 4px;
+        }
+
+        .belt-picker::-webkit-scrollbar-thumb {
+            background: rgba(197, 160, 89, 0.5);
+            border-radius: 4px;
+        }
+
+        .belt-option {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-height: 62px;
+            padding: 10px 11px;
+            border: 1px solid var(--border-color);
+            border-radius: 11px;
+            background: rgba(255, 255, 255, 0.022);
+            color: inherit;
+            font-family: inherit;
+            text-align: left;
+            cursor: pointer;
+            overflow: hidden;
+            transition: transform 0.3s var(--ease-out), background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .belt-option::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 14px;
+            bottom: 14px;
+            width: 3px;
+            border-radius: 0 3px 3px 0;
+            background: linear-gradient(180deg, var(--primary-color), var(--accent-gold));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .belt-option:hover {
+            transform: translateY(-2px);
+            border-color: rgba(197, 160, 89, 0.4);
+            background: rgba(255, 255, 255, 0.045);
+        }
+
+        .belt-option[aria-selected="true"] {
+            border-color: rgba(197, 160, 89, 0.62);
+            background: linear-gradient(135deg, rgba(197, 160, 89, 0.14), rgba(255, 30, 38, 0.06));
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35), inset 0 0 0 1px rgba(197, 160, 89, 0.12);
+        }
+
+        .belt-option[aria-selected="true"]::before {
+            opacity: 1;
+        }
+
+        .belt-option-text {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            min-width: 0;
+        }
+
+        .belt-option-name {
+            font-family: var(--font-display);
+            font-size: 0.73rem;
+            font-weight: 700;
+            letter-spacing: 0.035em;
+            line-height: 1.2;
+            text-transform: uppercase;
+            color: #fff;
+        }
+
+        .belt-option[aria-selected="true"] .belt-option-name {
+            color: var(--gold-light);
+        }
+
+        .belt-option-sub {
+            font-size: 0.62rem;
+            line-height: 1.3;
+            color: var(--text-gray);
+        }
+
+        .belt-rail-info {
+            margin-top: 14px;
+            padding: 15px 16px;
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            border-radius: 12px;
+            background: linear-gradient(160deg, rgba(197, 160, 89, 0.08), rgba(255, 255, 255, 0.012));
+        }
+
+        .bri-kicker {
+            display: block;
+            margin-bottom: 10px;
+            font-family: var(--font-display);
+            font-size: 0.58rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--accent-gold);
+        }
+
+        .bri-bar {
+            display: flex;
+            height: 7px;
+            margin-bottom: 9px;
+            border-radius: 999px;
+            overflow: hidden;
+            box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.35);
+        }
+
+        .bri-seg {
+            height: 100%;
+        }
+
+        .bri-seg-colors {
+            flex: 5;
+            background: linear-gradient(90deg, #f2c200, #f28c28, #7c3aed, #2563eb, #1e8e3e);
+        }
+
+        .bri-seg-brown {
+            flex: 3;
+            background: linear-gradient(90deg, #5a3415, #8a5527);
+        }
+
+        .bri-seg-black {
+            flex: 4;
+            background: linear-gradient(90deg, #18181b, #45454d);
+            border-left: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .bri-legend {
+            display: flex;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 9px;
+            font-size: 0.58rem;
+            color: var(--text-gray);
+        }
+
+        .bri-legend span:nth-child(2) {
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .belt-rail-info p {
+            margin: 0;
+            font-size: 0.67rem;
+            line-height: 1.5;
+            color: #a9adb5;
+        }
+
+        /* Cinturón vectorial */
+        .belt-sprite {
+            position: absolute;
+            width: 0;
+            height: 0;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .belt-swatch {
+            --sw-w: 54px;
+            position: relative;
+            display: inline-block;
+            flex: 0 0 auto;
+            width: var(--sw-w);
+            height: calc(var(--sw-w) * 0.65);
+            color: var(--belt);
+            transition: transform 0.4s var(--ease-out);
+        }
+
+        .belt-svg {
+            display: block;
+            width: 100%;
+            height: 100%;
+            overflow: visible;
+            filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.35));
+        }
+
+        .belt-stitch {
+            fill: none;
+            stroke-width: 0.8;
+            stroke-dasharray: 2.2 2.4;
+            stroke-linecap: round;
+            vector-effect: non-scaling-stroke;
+        }
+
+        .belt-stitch-light { stroke: rgba(255, 255, 255, 0.3); }
+        .belt-stitch-dark { stroke: rgba(0, 0, 0, 0.28); }
+
+        .belt-crease {
+            fill: none;
+            stroke: rgba(0, 0, 0, 0.16);
+            stroke-width: 0.8;
+            stroke-linecap: round;
+        }
+
+        .belt-crease-light {
+            fill: none;
+            stroke: rgba(255, 255, 255, 0.14);
+            stroke-width: 0.7;
+            stroke-linecap: round;
+        }
+
+        .grade-stripe {
+            display: none;
+            fill: var(--belt-stripe, #e2bd77);
+            stroke: rgba(0, 0, 0, 0.2);
+            stroke-width: 0.4;
+        }
+
+        .stripes-1 .grade-stripe:nth-child(4),
+        .stripes-2 .grade-stripe:nth-child(n + 3),
+        .stripes-3 .grade-stripe:nth-child(n + 2),
+        .stripes-4 .grade-stripe:nth-child(n + 1) {
+            display: block;
+        }
+
+        .belt-amarillo { --belt: #f2c200; }
+        .belt-naranjo { --belt: #f28c28; }
+        .belt-purpura { --belt: #7c3aed; }
+        .belt-azul { --belt: #2563eb; }
+        .belt-verde { --belt: #1e8e3e; }
+        .belt-cafe { --belt: #7a4a22; --belt-stripe: #e2bd77; }
+        .belt-negro { --belt: #18181b; --belt-stripe: #ff2f38; }
+
+        .belt-detail {
+            position: relative;
+            min-height: 100%;
+            padding: 28px;
+            border: 1px solid var(--border-color);
+            border-radius: 18px;
+            background:
+                radial-gradient(circle at 85% 0%, rgba(197, 160, 89, 0.08), transparent 45%),
+                linear-gradient(165deg, #16161a 0%, #0f0f11 100%);
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+            overflow: hidden;
+        }
+
+        .belt-detail::before {
+            content: '技';
+            position: absolute;
+            right: -12px;
+            bottom: -42px;
+            font-family: var(--font-brush);
+            font-size: 11rem;
+            line-height: 1;
+            color: rgba(255, 255, 255, 0.026);
+            pointer-events: none;
+            user-select: none;
+        }
+
+        .belt-detail::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary-color), var(--accent-gold), var(--xmas-green-bright));
+            opacity: 0.85;
+        }
+
+        .belt-detail > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        .belt-detail.belt-pop .belt-detail-head,
+        .belt-detail.belt-pop .belt-detail-body,
+        .belt-detail.belt-pop .belt-note {
+            animation: beltReveal 0.45s var(--ease-out) both;
+        }
+
+        .belt-detail.belt-pop .belt-detail-body {
+            animation-delay: 0.05s;
+        }
+
+        @keyframes beltReveal {
+            from { opacity: 0; transform: translateY(9px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .belt-detail-head {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding-bottom: 20px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .belt-emblem {
+            display: grid;
+            place-items: center;
+            flex: 0 0 auto;
+            width: 146px;
+            min-height: 96px;
+            padding: 16px;
+            border: 1px solid rgba(197, 160, 89, 0.36);
+            border-radius: 15px;
+            background: radial-gradient(circle at 50% 30%, rgba(197, 160, 89, 0.17), rgba(255, 255, 255, 0.015));
+            box-shadow: inset 0 0 24px rgba(197, 160, 89, 0.06);
+        }
+
+        .belt-emblem:hover .belt-swatch {
+            transform: rotate(-4deg) scale(1.04);
+        }
+
+        .belt-detail .belt-swatch {
+            --sw-w: 104px;
+        }
+
+        .belt-title-wrap {
+            min-width: 0;
+            flex: 1;
+        }
+
+        .belt-rank-row {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 5px;
+        }
+
+        .belt-rank {
+            font-family: var(--font-display);
+            font-size: 0.64rem;
+            font-weight: 700;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--accent-gold);
+        }
+
+        .belt-program-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 3px 8px;
+            border: 1px solid rgba(197, 160, 89, 0.35);
+            border-radius: 999px;
+            font-family: var(--font-display);
+            font-size: 0.52rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--gold-light);
+            background: rgba(197, 160, 89, 0.08);
+        }
+
+        .belt-role {
+            display: inline-flex;
+            padding: 3px 9px;
+            border: 1px solid rgba(255, 30, 38, 0.32);
+            border-radius: 999px;
+            background: rgba(255, 30, 38, 0.11);
+            font-family: var(--font-display);
+            font-size: 0.52rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: #ffb3b6;
+        }
+
+        .belt-detail h3 {
+            margin: 0 0 10px;
+            font-size: clamp(1.25rem, 2.4vw, 1.7rem);
+            font-weight: 800;
+            line-height: 1.15;
+            letter-spacing: 0.035em;
+            color: #fff;
+        }
+
+        .belt-meta {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 7px;
+        }
+
+        .belt-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 10px;
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.035);
+            font-size: 0.68rem;
+            line-height: 1.35;
+            color: #c9cdd4;
+        }
+
+        .belt-chip i {
+            font-size: 0.64rem;
+            color: var(--accent-gold);
+        }
+
+        .belt-detail-body {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .belt-block {
+            padding: 14px 16px;
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.022);
+        }
+
+        .belt-block-tech {
+            padding-bottom: 12px;
+        }
+
+        .belt-block-head {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        .belt-block-head h4 {
+            margin: 0;
+            font-family: var(--font-display);
+            font-size: 0.67rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--gold-light);
+        }
+
+        .belt-block-head h4 i {
+            color: var(--primary-color);
+            font-size: 0.72rem;
+            margin-right: 4px;
+        }
+
+        .belt-count {
+            margin-left: auto;
+            padding: 1px 8px;
+            border: 1px solid rgba(197, 160, 89, 0.28);
+            border-radius: 999px;
+            background: rgba(197, 160, 89, 0.09);
+            font-family: var(--font-display);
+            font-size: 0.58rem;
+            font-weight: 700;
+            color: var(--accent-gold);
+        }
+
+        .belt-scroll-hint {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            margin-left: auto;
+            font-size: 0.6rem;
+            color: var(--text-gray);
+            white-space: nowrap;
+        }
+
+        .belt-scroll-hint[hidden],
+        .belt-note[hidden] {
+            display: none;
+        }
+
+        .belt-scroll-hint i {
+            color: var(--accent-gold);
+        }
+
+        .tech-list {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 7px 10px;
+            max-height: 372px;
+            margin: 0;
+            padding: 3px 5px 3px 3px;
+            list-style: none;
+            overflow-y: auto;
+            scrollbar-width: thin;
+            scrollbar-color: rgba(197, 160, 89, 0.55) rgba(255, 255, 255, 0.04);
+        }
+
+        .tech-list:focus-visible {
+            outline: 1px solid rgba(197, 160, 89, 0.55);
+            outline-offset: 3px;
+            border-radius: 8px;
+        }
+
+        .tech-list::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .tech-list::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.04);
+            border-radius: 3px;
+        }
+
+        .tech-list::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, var(--primary-color), var(--accent-gold));
+            border-radius: 3px;
+        }
+
+        .tech-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            padding: 7px 9px;
+            border: 1px solid transparent;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.018);
+            transition: background-color 0.25s ease, border-color 0.25s ease;
+        }
+
+        .tech-list li:hover {
+            border-color: rgba(197, 160, 89, 0.22);
+            background: rgba(255, 255, 255, 0.04);
+        }
+
+        .tech-list li.is-match {
+            border-color: rgba(197, 160, 89, 0.7);
+            background: rgba(197, 160, 89, 0.14);
+            animation: matchPulse 2.6s ease;
+        }
+
+        @keyframes matchPulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(197, 160, 89, 0); }
+            20% { box-shadow: 0 0 0 3px rgba(197, 160, 89, 0.22), 0 0 22px rgba(197, 160, 89, 0.16); }
+        }
+
+        .tech-num {
+            flex: 0 0 auto;
+            width: 19px;
+            padding-top: 1px;
+            font-family: var(--font-display);
+            font-size: 0.58rem;
+            font-weight: 800;
+            color: var(--accent-gold);
+        }
+
+        .tech-text {
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+            gap: 1px;
+        }
+
+        .tech-en {
+            font-family: var(--font-display);
+            font-size: 0.76rem;
+            font-weight: 600;
+            line-height: 1.3;
+            color: #fff;
+        }
+
+        .tech-es {
+            font-size: 0.68rem;
+            line-height: 1.35;
+            color: var(--text-gray);
+        }
+
+        .tech-flag {
+            display: inline-block;
+            margin-left: 5px;
+            padding: 1px 5px;
+            border: 1px solid rgba(197, 160, 89, 0.32);
+            border-radius: 3px;
+            font-size: 0.48rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--accent-gold);
+            vertical-align: 1px;
+        }
+
+        .tech-empty {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            padding: 18px 16px;
+            border: 1px dashed rgba(197, 160, 89, 0.3);
+            border-radius: 10px;
+            background: rgba(197, 160, 89, 0.05);
+        }
+
+        .tech-empty i {
+            flex: 0 0 auto;
+            font-size: 1.3rem;
+            color: var(--accent-gold);
+        }
+
+        .tech-empty p {
+            margin: 0;
+            font-size: 0.76rem;
+            line-height: 1.5;
+            color: #c9cdd4;
+        }
+
+        .belt-detail-side {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+        }
+
+        .belt-detail-side > .belt-block:only-child {
+            grid-column: 1 / -1;
+        }
+
+        .program-list {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .program-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            padding: 2px 3px;
+            border-radius: 5px;
+            font-size: 0.74rem;
+            line-height: 1.45;
+            color: #cfd3d9;
+            transition: background-color 0.25s ease;
+        }
+
+        .program-list li.is-match {
+            background: rgba(197, 160, 89, 0.14);
+            animation: matchPulse 2.6s ease;
+        }
+
+        .program-list i {
+            flex: 0 0 auto;
+            margin-top: 5px;
+            font-size: 0.5rem;
+            color: var(--primary-color);
+        }
+
+        .belt-note {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            margin: 14px 0 0;
+            padding: 10px 13px;
+            border-left: 2px solid var(--accent-gold);
+            border-radius: 0 8px 8px 0;
+            background: rgba(197, 160, 89, 0.07);
+            font-size: 0.72rem;
+            line-height: 1.5;
+            color: #c9cdd4;
+        }
+
+        .belt-note i {
+            flex: 0 0 auto;
+            margin-top: 3px;
+            color: var(--accent-gold);
+        }
+
+        .program-foot {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 18px;
+            margin-top: 20px;
+            padding-top: 18px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .program-foot p {
+            display: flex;
+            align-items: flex-start;
+            gap: 7px;
+            margin: 0;
+            max-width: 62ch;
+            font-size: 0.68rem;
+            line-height: 1.55;
+            color: #82858c;
+        }
+
+        .program-foot p i {
+            flex: 0 0 auto;
+            margin-top: 3px;
+            color: var(--accent-gold);
+        }
+
+        .program-cta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 26px;
+            margin-top: 26px;
+            padding: 26px 30px;
+            border: 1px solid rgba(197, 160, 89, 0.3);
+            border-radius: 18px;
+            background:
+                radial-gradient(circle at 90% 50%, rgba(255, 30, 38, 0.12), transparent 48%),
+                linear-gradient(110deg, rgba(197, 160, 89, 0.1), rgba(255, 255, 255, 0.02));
+            box-shadow: 0 18px 44px rgba(0, 0, 0, 0.32);
+        }
+
+        .program-cta .kicker {
+            font-size: 0.6rem;
+            letter-spacing: 0.22em;
+        }
+
+        .program-cta h3 {
+            margin: 4px 0 0;
+            font-size: clamp(1.12rem, 2vw, 1.42rem);
+            color: #fff;
+            letter-spacing: 0.02em;
+        }
+
+        .program-cta .btn {
+            flex-shrink: 0;
+        }
+
+        @media (max-width: 1200px) {
+            .program-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .belt-rail {
+                min-width: 0;
+            }
+
+            .belt-rail-info {
+                display: none;
+            }
+
+            .belt-picker {
+                display: flex;
+                gap: 9px;
+                padding: 2px 2px 10px;
+                overflow-x: auto;
+                scroll-snap-type: x proximity;
+                scrollbar-width: thin;
+                scrollbar-color: rgba(197, 160, 89, 0.5) rgba(255, 255, 255, 0.04);
+            }
+
+            .belt-option {
+                flex: 0 0 172px;
+                min-height: 58px;
+                scroll-snap-align: start;
+            }
+        }
+
+        @media (max-width: 820px) {
+            .program-explorer {
+                padding: 20px;
+            }
+
+            .program-toolbar {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 12px;
+            }
+
+            .program-search {
+                flex: 1 1 auto;
+                max-width: none;
+            }
+
+            .program-search input {
+                font-size: 1rem;
+            }
+
+            .program-hint {
+                font-size: 0.72rem;
+            }
+
+            .belt-detail {
+                padding: 22px;
+            }
+
+            .belt-emblem {
+                width: 126px;
+                min-height: 86px;
+                padding: 13px;
+            }
+
+            .belt-detail .belt-swatch {
+                --sw-w: 92px;
+            }
+
+            .belt-detail-side {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 660px) {
+            .program-explorer {
+                padding: 16px;
+                border-radius: 16px;
+            }
+
+            .program-search input {
+                font-size: 1rem;
+                padding: 12px 42px 12px 40px;
+            }
+
+            .program-search > i {
+                left: 14px;
+            }
+
+            .belt-detail {
+                padding: 18px;
+            }
+
+            .belt-detail-head {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 14px;
+            }
+
+            .belt-emblem {
+                width: 100%;
+                min-height: 76px;
+            }
+
+            .belt-title-wrap {
+                width: 100%;
+            }
+
+            .belt-detail h3 {
+                font-size: 1.24rem;
+            }
+
+            .belt-meta {
+                gap: 6px;
+            }
+
+            .belt-chip {
+                font-size: 0.63rem;
+                padding: 4px 8px;
+            }
+
+            .tech-list {
+                grid-template-columns: 1fr;
+                max-height: 360px;
+            }
+
+            .program-foot {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 12px;
+            }
+
+            .program-cta {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 18px;
+                padding: 22px;
+            }
+
+            .program-cta .btn {
+                width: 100%;
+            }
+
+            .search-result .s-type {
+                display: none;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .belt-block-head {
+                flex-wrap: wrap;
+            }
+
+            .belt-scroll-hint {
+                flex: 1 1 100%;
+                justify-content: flex-end;
+                margin-left: 0;
+                padding-top: 2px;
+                white-space: normal;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .belt-detail.belt-pop .belt-detail-head,
+            .belt-detail.belt-pop .belt-detail-body,
+            .belt-detail.belt-pop .belt-note,
+            .tech-list li.is-match,
+            .program-list li.is-match {
+                animation: none;
+            }
+        }
     </style>
     <script>document.documentElement.classList.add('js');</script>
 </head>
@@ -4073,6 +5333,7 @@
                     <li><a href="#inicio">Inicio</a></li>
                     <li><a href="#nosotros">Nosotros</a></li>
                     <li><a href="#programas">Programas</a></li>
+                    <li><a href="#programa-tecnico">Grados</a></li>
                     <li><a href="#horarios">Horarios</a></li>
                     <li><a href="#instructores">Instructor</a></li>
                     <li><a href="#credo">Credo</a></li>
@@ -4287,6 +5548,471 @@
             </div>
         </section>
 
+        <!-- PROGRAMA TÉCNICO -->
+        <section id="programa-tecnico" class="section-full program-section">
+            <svg class="belt-sprite" aria-hidden="true" focusable="false">
+                <defs>
+                    <linearGradient id="beltBandShade" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0" stop-color="#fff" stop-opacity=".34"/>
+                        <stop offset=".16" stop-color="#fff" stop-opacity=".08"/>
+                        <stop offset=".48" stop-color="#fff" stop-opacity="0"/>
+                        <stop offset=".76" stop-color="#000" stop-opacity=".12"/>
+                        <stop offset="1" stop-color="#000" stop-opacity=".38"/>
+                    </linearGradient>
+                    <linearGradient id="beltBandEnds" x1="0" y1="0" x2="1" y2="0">
+                        <stop offset="0" stop-color="#000" stop-opacity=".24"/>
+                        <stop offset=".14" stop-color="#000" stop-opacity="0"/>
+                        <stop offset=".86" stop-color="#000" stop-opacity="0"/>
+                        <stop offset="1" stop-color="#000" stop-opacity=".24"/>
+                    </linearGradient>
+                    <linearGradient id="beltKnotShade" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0" stop-color="#fff" stop-opacity=".32"/>
+                        <stop offset=".34" stop-color="#fff" stop-opacity=".05"/>
+                        <stop offset=".58" stop-color="#000" stop-opacity=".06"/>
+                        <stop offset="1" stop-color="#000" stop-opacity=".32"/>
+                    </linearGradient>
+                    <linearGradient id="beltWrapShade" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0" stop-color="#fff" stop-opacity=".3"/>
+                        <stop offset=".42" stop-color="#fff" stop-opacity="0"/>
+                        <stop offset="1" stop-color="#000" stop-opacity=".34"/>
+                    </linearGradient>
+                    <linearGradient id="beltTailShade" x1="0" y1="0" x2="1" y2="0">
+                        <stop offset="0" stop-color="#000" stop-opacity=".34"/>
+                        <stop offset=".2" stop-color="#000" stop-opacity=".05"/>
+                        <stop offset=".48" stop-color="#fff" stop-opacity=".17"/>
+                        <stop offset=".78" stop-color="#000" stop-opacity=".05"/>
+                        <stop offset="1" stop-color="#000" stop-opacity=".32"/>
+                    </linearGradient>
+                    <linearGradient id="beltTailFade" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0" stop-color="#000" stop-opacity="0"/>
+                        <stop offset=".52" stop-color="#000" stop-opacity="0"/>
+                        <stop offset="1" stop-color="#000" stop-opacity=".24"/>
+                    </linearGradient>
+                    <pattern id="beltWeave" width="3.4" height="3.4" patternUnits="userSpaceOnUse" patternTransform="rotate(33)">
+                        <path d="M 0 0 V 3.4 M 0 0 H 3.4" fill="none" stroke="#fff" stroke-opacity=".055" stroke-width=".5"/>
+                        <path d="M 0 1.7 V 5.1" fill="none" stroke="#000" stroke-opacity=".04" stroke-width=".45"/>
+                    </pattern>
+                    <filter id="beltBlur" x="-60%" y="-60%" width="220%" height="220%">
+                        <feGaussianBlur stdDeviation="1.1"/>
+                    </filter>
+                    <clipPath id="beltFabricClip">
+                        <path d="M 7 22 H 113 C 116.3 22 118 23.7 118 27 V 35 C 118 38.3 116.3 40 113 40 H 7 C 3.7 40 2 38.3 2 35 V 27 C 2 23.7 3.7 22 7 22 Z"/>
+                        <path d="M -8 0 C -8.8 8.5 -9.4 17 -9.2 25.5 C -9 30.5 -6.8 35 -3.6 35 C -0.4 35 1.6 30.5 2.1 25.5 C 3 17 3.8 8.5 5.4 0 Z" transform="translate(55.5 34) rotate(6.5)"/>
+                        <path d="M -8 0 C -8.9 9.5 -9.5 20 -8.9 29.5 C -8.6 34.4 -6.1 38 -2.9 38 C 0.4 38 2.6 34.4 3.2 29.5 C 4.2 20 5.2 9.5 6.2 0 Z" transform="translate(64.5 34) rotate(-3.5)"/>
+                        <path d="M 54 19.8 C 46.5 17.6 40.5 21.8 41.2 27.2 C 41.8 32.6 47.4 35.8 54 34.2 L 56.4 28.3 Z"/>
+                        <path d="M 66 19.8 C 73.5 17.6 79.5 21.8 78.8 27.2 C 78.2 32.6 72.6 35.8 66 34.2 L 63.6 28.3 Z"/>
+                        <rect x="48.4" y="19.3" width="23.2" height="23.2" rx="5.4" transform="rotate(-4 60 31)"/>
+                        <rect x="50.8" y="27.4" width="18.4" height="7.2" rx="3.6" transform="rotate(-2 60 31)"/>
+                    </clipPath>
+                </defs>
+
+                <symbol id="beltIcon" viewBox="0 0 120 78">
+                    <path d="M 7 22 H 113 C 116.3 22 118 23.7 118 27 V 35 C 118 38.3 116.3 40 113 40 H 7 C 3.7 40 2 38.3 2 35 V 27 C 2 23.7 3.7 22 7 22 Z" fill="currentColor"/>
+                    <path d="M 7 22 H 113 C 116.3 22 118 23.7 118 27 V 35 C 118 38.3 116.3 40 113 40 H 7 C 3.7 40 2 38.3 2 35 V 27 C 2 23.7 3.7 22 7 22 Z" fill="url(#beltBandEnds)"/>
+                    <path d="M 7 22 H 113 C 116.3 22 118 23.7 118 27 V 35 C 118 38.3 116.3 40 113 40 H 7 C 3.7 40 2 38.3 2 35 V 27 C 2 23.7 3.7 22 7 22 Z" fill="url(#beltBandShade)"/>
+                    <path class="belt-stitch belt-stitch-light" d="M 9 25.3 H 111"/>
+                    <path class="belt-stitch belt-stitch-dark" d="M 9 36.7 H 111"/>
+
+                    <ellipse cx="60" cy="42" rx="17" ry="4.5" fill="#000" opacity=".2" filter="url(#beltBlur)"/>
+
+                    <g transform="translate(55.5 34) rotate(6.5)">
+                        <path d="M -8 0 C -8.8 8.5 -9.4 17 -9.2 25.5 C -9 30.5 -6.8 35 -3.6 35 C -0.4 35 1.6 30.5 2.1 25.5 C 3 17 3.8 8.5 5.4 0 Z" fill="currentColor"/>
+                        <path d="M -8 0 C -8.8 8.5 -9.4 17 -9.2 25.5 C -9 30.5 -6.8 35 -3.6 35 C -0.4 35 1.6 30.5 2.1 25.5 C 3 17 3.8 8.5 5.4 0 Z" fill="url(#beltTailShade)"/>
+                        <path d="M -8 0 C -8.8 8.5 -9.4 17 -9.2 25.5 C -9 30.5 -6.8 35 -3.6 35 C -0.4 35 1.6 30.5 2.1 25.5 C 3 17 3.8 8.5 5.4 0 Z" fill="url(#beltTailFade)"/>
+                        <path class="belt-crease" d="M -2.8 4 C -3.6 12 -4.2 21 -4.2 29"/>
+                        <path class="belt-stitch belt-stitch-dark" d="M -6.8 31 C -3.6 32.4 -0.8 32.2 1.4 30.8"/>
+                    </g>
+
+                    <g transform="translate(64.5 34) rotate(-3.5)">
+                        <path d="M -8 0 C -8.9 9.5 -9.5 20 -8.9 29.5 C -8.6 34.4 -6.1 38 -2.9 38 C 0.4 38 2.6 34.4 3.2 29.5 C 4.2 20 5.2 9.5 6.2 0 Z" fill="currentColor"/>
+                        <path d="M -8 0 C -8.9 9.5 -9.5 20 -8.9 29.5 C -8.6 34.4 -6.1 38 -2.9 38 C 0.4 38 2.6 34.4 3.2 29.5 C 4.2 20 5.2 9.5 6.2 0 Z" fill="url(#beltTailShade)"/>
+                        <path d="M -8 0 C -8.9 9.5 -9.5 20 -8.9 29.5 C -8.6 34.4 -6.1 38 -2.9 38 C 0.4 38 2.6 34.4 3.2 29.5 C 4.2 20 5.2 9.5 6.2 0 Z" fill="url(#beltTailFade)"/>
+                        <path class="belt-crease" d="M -2.4 4 C -3.2 13 -2.9 24 -2.3 34"/>
+                        <path class="belt-stitch belt-stitch-dark" d="M -6.1 34.8 C -2.6 36.3 0.6 36.1 3.8 34.6"/>
+                    </g>
+
+                    <path d="M 54 19.8 C 46.5 17.6 40.5 21.8 41.2 27.2 C 41.8 32.6 47.4 35.8 54 34.2 L 56.4 28.3 Z" fill="currentColor"/>
+                    <path d="M 54 19.8 C 46.5 17.6 40.5 21.8 41.2 27.2 C 41.8 32.6 47.4 35.8 54 34.2 L 56.4 28.3 Z" fill="#000" opacity=".18"/>
+                    <path class="belt-crease-light" d="M 51.5 21.2 C 46.8 20.2 43.7 23 43.3 26.4"/>
+                    <path d="M 66 19.8 C 73.5 17.6 79.5 21.8 78.8 27.2 C 78.2 32.6 72.6 35.8 66 34.2 L 63.6 28.3 Z" fill="currentColor"/>
+                    <path class="belt-crease-light" d="M 68.5 21.2 C 73.2 20.2 76.3 23 76.7 26.4"/>
+
+                    <g transform="rotate(-4 60 31)">
+                        <rect x="48.4" y="19.3" width="23.2" height="23.2" rx="5.4" fill="currentColor"/>
+                        <rect x="48.4" y="19.3" width="23.2" height="23.2" rx="5.4" fill="url(#beltKnotShade)"/>
+                        <path class="belt-crease" d="M 51.8 22.2 C 56.5 24.3 63.5 24.3 68.2 22.2"/>
+                        <path class="belt-crease" d="M 52.2 39.6 C 57 37.7 63 37.7 67.8 39.6"/>
+                    </g>
+
+                    <g transform="rotate(-2 60 31)">
+                        <rect x="50.8" y="27.4" width="18.4" height="7.2" rx="3.6" fill="currentColor"/>
+                        <rect x="50.8" y="27.4" width="18.4" height="7.2" rx="3.6" fill="url(#beltWrapShade)"/>
+                        <path class="belt-crease" d="M 52.2 31 H 67.8"/>
+                    </g>
+
+                    <rect x="0" y="0" width="120" height="78" fill="url(#beltWeave)" clip-path="url(#beltFabricClip)" opacity=".6"/>
+                </symbol>
+            </svg>
+
+            <div class="program-kanji" aria-hidden="true">技</div>
+            <div class="section-inner">
+                <div class="section-head reveal">
+                    <span class="eyebrow">03 · Programa Técnico</span>
+                    <h2 class="section-title">Sistema de Grados</h2>
+                    <p class="lead">Doce grados, del Cinturón Amarillo al IV Grado de Cinturón Negro, bajo el sistema American Kenpo de Ed Parker. Explora cada cinturón y descubre sus técnicas, sets, formas y teoría.</p>
+                </div>
+
+                <div class="program-explorer reveal">
+                    <div class="program-toolbar">
+                        <div class="program-search">
+                            <i class="fas fa-magnifying-glass" aria-hidden="true"></i>
+                            <label class="visually-hidden" for="programSearch">Buscar técnica, set, forma o cinturón</label>
+                            <input type="search" id="programSearch" placeholder="Buscar técnica, set o forma (ej. «palo», «Short Form I»)…" autocomplete="off" spellcheck="false" aria-controls="programSearchResults" aria-describedby="programSearchHint">
+                            <span class="visually-hidden" id="programSearchHint">Escribe al menos dos letras. Los resultados se muestran bajo el buscador.</span>
+                            <button type="button" class="program-search-clear" id="programSearchClear" aria-label="Limpiar búsqueda" hidden><i class="fas fa-xmark" aria-hidden="true"></i></button>
+                            <div class="program-search-results" id="programSearchResults" hidden></div>
+                            <p class="visually-hidden" id="programSearchStatus" role="status" aria-live="polite"></p>
+                        </div>
+                        <p class="program-hint"><i class="fas fa-circle-info" aria-hidden="true"></i> 12 grados · Selecciona un cinturón para ver su programa</p>
+                    </div>
+
+                    <noscript>
+                        <p class="program-noscript"><i class="fas fa-circle-info" aria-hidden="true"></i><span>Estás viendo el programa del <strong>Cinturón Amarillo</strong>. Activa JavaScript para explorar los 12 grados y usar el buscador.</span></p>
+                    </noscript>
+
+                    <div class="program-layout">
+                        <div class="belt-rail">
+                            <div class="belt-rail-head">
+                                <span><i class="fas fa-ranking-star" aria-hidden="true"></i> Ranking de cinturones</span>
+                                <span>12 grados</span>
+                            </div>
+
+                            <div class="belt-picker" role="tablist" aria-label="Cinturones del programa técnico" aria-orientation="vertical">
+                                <button type="button" class="belt-option" role="tab" id="beltTab-amarillo" aria-controls="beltPanel" aria-selected="true" tabindex="0" data-belt="amarillo" aria-label="Cinturón Amarillo, VIII Grado, 10 técnicas">
+                                    <span class="belt-swatch belt-amarillo" aria-hidden="true">
+                                        <svg class="belt-svg" viewBox="0 0 120 78" aria-hidden="true" focusable="false">
+                                            <use href="#beltIcon"></use>
+                                            <g class="belt-grade">
+                                                <rect class="grade-stripe" x="86" y="23" width="3.6" height="14" rx=".7"></rect>
+                                                <rect class="grade-stripe" x="94" y="23" width="3.6" height="14" rx=".7"></rect>
+                                                <rect class="grade-stripe" x="102" y="23" width="3.6" height="14" rx=".7"></rect>
+                                                <rect class="grade-stripe" x="110" y="23" width="3.6" height="14" rx=".7"></rect>
+                                            </g>
+                                        </svg>
+                                    </span>
+                                    <span class="belt-option-text">
+                                        <span class="belt-option-name">Amarillo</span>
+                                        <span class="belt-option-sub">VIII Grado · 10 técnicas</span>
+                                    </span>
+                                </button>
+
+                                <button type="button" class="belt-option" role="tab" id="beltTab-naranjo" aria-controls="beltPanel" aria-selected="false" tabindex="-1" data-belt="naranjo" aria-label="Cinturón Naranjo, VII Grado, 12 técnicas">
+                                    <span class="belt-swatch belt-naranjo" aria-hidden="true">
+                                        <svg class="belt-svg" viewBox="0 0 120 78" aria-hidden="true" focusable="false">
+                                            <use href="#beltIcon"></use>
+                                            <g class="belt-grade">
+                                                <rect class="grade-stripe" x="86" y="23" width="3.6" height="14" rx=".7"></rect>
+                                                <rect class="grade-stripe" x="94" y="23" width="3.6" height="14" rx=".7"></rect>
+                                                <rect class="grade-stripe" x="102" y="23" width="3.6" height="14" rx=".7"></rect>
+                                                <rect class="grade-stripe" x="110" y="23" width="3.6" height="14" rx=".7"></rect>
+                                            </g>
+                                        </svg>
+                                    </span>
+                                    <span class="belt-option-text">
+                                        <span class="belt-option-name">Naranjo</span>
+                                        <span class="belt-option-sub">VII Grado · 12 técnicas</span>
+                                    </span>
+                                </button>
+
+                                <button type="button" class="belt-option" role="tab" id="beltTab-purpura" aria-controls="beltPanel" aria-selected="false" tabindex="-1" data-belt="purpura" aria-label="Cinturón Púrpura, VI Grado, 12 técnicas">
+                                    <span class="belt-swatch belt-purpura" aria-hidden="true">
+                                        <svg class="belt-svg" viewBox="0 0 120 78" aria-hidden="true" focusable="false">
+                                            <use href="#beltIcon"></use>
+                                            <g class="belt-grade">
+                                                <rect class="grade-stripe" x="86" y="23" width="3.6" height="14" rx=".7"></rect>
+                                                <rect class="grade-stripe" x="94" y="23" width="3.6" height="14" rx=".7"></rect>
+                                                <rect class="grade-stripe" x="102" y="23" width="3.6" height="14" rx=".7"></rect>
+                                                <rect class="grade-stripe" x="110" y="23" width="3.6" height="14" rx=".7"></rect>
+                                            </g>
+                                        </svg>
+                                    </span>
+                                    <span class="belt-option-text">
+                                        <span class="belt-option-name">Púrpura</span>
+                                        <span class="belt-option-sub">VI Grado · 12 técnicas</span>
+                                    </span>
+                                </button>
+
+                                <button type="button" class="belt-option" role="tab" id="beltTab-azul" aria-controls="beltPanel" aria-selected="false" tabindex="-1" data-belt="azul" aria-label="Cinturón Azul, V Grado, 16 técnicas">
+                                    <span class="belt-swatch belt-azul" aria-hidden="true">
+                                        <svg class="belt-svg" viewBox="0 0 120 78" aria-hidden="true" focusable="false">
+                                            <use href="#beltIcon"></use>
+                                            <g class="belt-grade">
+                                                <rect class="grade-stripe" x="86" y="23" width="3.6" height="14" rx=".7"></rect>
+                                                <rect class="grade-stripe" x="94" y="23" width="3.6" height="14" rx=".7"></rect>
+                                                <rect class="grade-stripe" x="102" y="23" width="3.6" height="14" rx=".7"></rect>
+                                                <rect class="grade-stripe" x="110" y="23" width="3.6" height="14" rx=".7"></rect>
+                                            </g>
+                                        </svg>
+                                    </span>
+                                    <span class="belt-option-text">
+                                        <span class="belt-option-name">Azul</span>
+                                        <span class="belt-option-sub">V Grado · 16 técnicas</span>
+                                    </span>
+                                </button>
+
+                                <button type="button" class="belt-option" role="tab" id="beltTab-verde" aria-controls="beltPanel" aria-selected="false" tabindex="-1" data-belt="verde" aria-label="Cinturón Verde, IV Grado, 20 técnicas">
+                                    <span class="belt-swatch belt-verde" aria-hidden="true">
+                                        <svg class="belt-svg" viewBox="0 0 120 78" aria-hidden="true" focusable="false">
+                                            <use href="#beltIcon"></use>
+                                            <g class="belt-grade">
+                                                <rect class="grade-stripe" x="86" y="23" width="3.6" height="14" rx=".7"></rect>
+                                                <rect class="grade-stripe" x="94" y="23" width="3.6" height="14" rx=".7"></rect>
+                                                <rect class="grade-stripe" x="102" y="23" width="3.6" height="14" rx=".7"></rect>
+                                                <rect class="grade-stripe" x="110" y="23" width="3.6" height="14" rx=".7"></rect>
+                                            </g>
+                                        </svg>
+                                    </span>
+                                    <span class="belt-option-text">
+                                        <span class="belt-option-name">Verde</span>
+                                        <span class="belt-option-sub">IV Grado · 20 técnicas</span>
+                                    </span>
+                                </button>
+
+                                <button type="button" class="belt-option" role="tab" id="beltTab-cafe3" aria-controls="beltPanel" aria-selected="false" tabindex="-1" data-belt="cafe3" aria-label="Cinturón Café 3ro, III Grado, 28 técnicas">
+                                    <span class="belt-swatch belt-cafe stripes-3" aria-hidden="true">
+                                        <svg class="belt-svg" viewBox="0 0 120 78" aria-hidden="true" focusable="false">
+                                            <use href="#beltIcon"></use>
+                                            <g class="belt-grade">
+                                                <rect class="grade-stripe" x="86" y="23" width="3.6" height="14" rx=".7"></rect>
+                                                <rect class="grade-stripe" x="94" y="23" width="3.6" height="14" rx=".7"></rect>
+                                                <rect class="grade-stripe" x="102" y="23" width="3.6" height="14" rx=".7"></rect>
+                                                <rect class="grade-stripe" x="110" y="23" width="3.6" height="14" rx=".7"></rect>
+                                            </g>
+                                        </svg>
+                                    </span>
+                                    <span class="belt-option-text">
+                                        <span class="belt-option-name">Café 3.º</span>
+                                        <span class="belt-option-sub">III Grado · 28 técnicas</span>
+                                    </span>
+                                </button>
+
+                                <button type="button" class="belt-option" role="tab" id="beltTab-cafe2" aria-controls="beltPanel" aria-selected="false" tabindex="-1" data-belt="cafe2" aria-label="Cinturón Café 2do, II Grado, 20 técnicas">
+                                    <span class="belt-swatch belt-cafe stripes-2" aria-hidden="true">
+                                        <svg class="belt-svg" viewBox="0 0 120 78" aria-hidden="true" focusable="false">
+                                            <use href="#beltIcon"></use>
+                                            <g class="belt-grade">
+                                                <rect class="grade-stripe" x="86" y="23" width="3.6" height="14" rx=".7"></rect>
+                                                <rect class="grade-stripe" x="94" y="23" width="3.6" height="14" rx=".7"></rect>
+                                                <rect class="grade-stripe" x="102" y="23" width="3.6" height="14" rx=".7"></rect>
+                                                <rect class="grade-stripe" x="110" y="23" width="3.6" height="14" rx=".7"></rect>
+                                            </g>
+                                        </svg>
+                                    </span>
+                                    <span class="belt-option-text">
+                                        <span class="belt-option-name">Café 2.º</span>
+                                        <span class="belt-option-sub">II Grado · 20 técnicas</span>
+                                    </span>
+                                </button>
+
+                                <button type="button" class="belt-option" role="tab" id="beltTab-cafe1" aria-controls="beltPanel" aria-selected="false" tabindex="-1" data-belt="cafe1" aria-label="Cinturón Café 1ro, I Grado, 20 técnicas">
+                                    <span class="belt-swatch belt-cafe stripes-1" aria-hidden="true">
+                                        <svg class="belt-svg" viewBox="0 0 120 78" aria-hidden="true" focusable="false">
+                                            <use href="#beltIcon"></use>
+                                            <g class="belt-grade">
+                                                <rect class="grade-stripe" x="86" y="23" width="3.6" height="14" rx=".7"></rect>
+                                                <rect class="grade-stripe" x="94" y="23" width="3.6" height="14" rx=".7"></rect>
+                                                <rect class="grade-stripe" x="102" y="23" width="3.6" height="14" rx=".7"></rect>
+                                                <rect class="grade-stripe" x="110" y="23" width="3.6" height="14" rx=".7"></rect>
+                                            </g>
+                                        </svg>
+                                    </span>
+                                    <span class="belt-option-text">
+                                        <span class="belt-option-name">Café 1.º</span>
+                                        <span class="belt-option-sub">I Grado · 20 técnicas</span>
+                                    </span>
+                                </button>
+
+                                <button type="button" class="belt-option" role="tab" id="beltTab-negro1" aria-controls="beltPanel" aria-selected="false" tabindex="-1" data-belt="negro1" aria-label="Cinturón Negro I, I Grado, Junior Instructor, 24 técnicas">
+                                    <span class="belt-swatch belt-negro stripes-1" aria-hidden="true">
+                                        <svg class="belt-svg" viewBox="0 0 120 78" aria-hidden="true" focusable="false">
+                                            <use href="#beltIcon"></use>
+                                            <g class="belt-grade">
+                                                <rect class="grade-stripe" x="86" y="23" width="3.6" height="14" rx=".7"></rect>
+                                                <rect class="grade-stripe" x="94" y="23" width="3.6" height="14" rx=".7"></rect>
+                                                <rect class="grade-stripe" x="102" y="23" width="3.6" height="14" rx=".7"></rect>
+                                                <rect class="grade-stripe" x="110" y="23" width="3.6" height="14" rx=".7"></rect>
+                                            </g>
+                                        </svg>
+                                    </span>
+                                    <span class="belt-option-text">
+                                        <span class="belt-option-name">Negro I</span>
+                                        <span class="belt-option-sub">I Grado · 24 técnicas</span>
+                                    </span>
+                                </button>
+
+                                <button type="button" class="belt-option" role="tab" id="beltTab-negro2" aria-controls="beltPanel" aria-selected="false" tabindex="-1" data-belt="negro2" aria-label="Cinturón Negro II, II Grado, Associate Instructor, extensiones">
+                                    <span class="belt-swatch belt-negro stripes-2" aria-hidden="true">
+                                        <svg class="belt-svg" viewBox="0 0 120 78" aria-hidden="true" focusable="false">
+                                            <use href="#beltIcon"></use>
+                                            <g class="belt-grade">
+                                                <rect class="grade-stripe" x="86" y="23" width="3.6" height="14" rx=".7"></rect>
+                                                <rect class="grade-stripe" x="94" y="23" width="3.6" height="14" rx=".7"></rect>
+                                                <rect class="grade-stripe" x="102" y="23" width="3.6" height="14" rx=".7"></rect>
+                                                <rect class="grade-stripe" x="110" y="23" width="3.6" height="14" rx=".7"></rect>
+                                            </g>
+                                        </svg>
+                                    </span>
+                                    <span class="belt-option-text">
+                                        <span class="belt-option-name">Negro II</span>
+                                        <span class="belt-option-sub">II Grado · Extensiones</span>
+                                    </span>
+                                </button>
+
+                                <button type="button" class="belt-option" role="tab" id="beltTab-negro3" aria-controls="beltPanel" aria-selected="false" tabindex="-1" data-belt="negro3" aria-label="Cinturón Negro III, III Grado, Head Instructor, extensiones">
+                                    <span class="belt-swatch belt-negro stripes-3" aria-hidden="true">
+                                        <svg class="belt-svg" viewBox="0 0 120 78" aria-hidden="true" focusable="false">
+                                            <use href="#beltIcon"></use>
+                                            <g class="belt-grade">
+                                                <rect class="grade-stripe" x="86" y="23" width="3.6" height="14" rx=".7"></rect>
+                                                <rect class="grade-stripe" x="94" y="23" width="3.6" height="14" rx=".7"></rect>
+                                                <rect class="grade-stripe" x="102" y="23" width="3.6" height="14" rx=".7"></rect>
+                                                <rect class="grade-stripe" x="110" y="23" width="3.6" height="14" rx=".7"></rect>
+                                            </g>
+                                        </svg>
+                                    </span>
+                                    <span class="belt-option-text">
+                                        <span class="belt-option-name">Negro III</span>
+                                        <span class="belt-option-sub">III Grado · Extensiones</span>
+                                    </span>
+                                </button>
+
+                                <button type="button" class="belt-option" role="tab" id="beltTab-negro4" aria-controls="beltPanel" aria-selected="false" tabindex="-1" data-belt="negro4" aria-label="Cinturón Negro IV, IV Grado, Senior Instructor, sets y armas">
+                                    <span class="belt-swatch belt-negro stripes-4" aria-hidden="true">
+                                        <svg class="belt-svg" viewBox="0 0 120 78" aria-hidden="true" focusable="false">
+                                            <use href="#beltIcon"></use>
+                                            <g class="belt-grade">
+                                                <rect class="grade-stripe" x="86" y="23" width="3.6" height="14" rx=".7"></rect>
+                                                <rect class="grade-stripe" x="94" y="23" width="3.6" height="14" rx=".7"></rect>
+                                                <rect class="grade-stripe" x="102" y="23" width="3.6" height="14" rx=".7"></rect>
+                                                <rect class="grade-stripe" x="110" y="23" width="3.6" height="14" rx=".7"></rect>
+                                            </g>
+                                        </svg>
+                                    </span>
+                                    <span class="belt-option-text">
+                                        <span class="belt-option-name">Negro IV</span>
+                                        <span class="belt-option-sub">IV Grado · Sets y armas</span>
+                                    </span>
+                                </button>
+                            </div>
+
+                            <div class="belt-rail-info">
+                                <span class="bri-kicker">El camino del practicante</span>
+                                <div class="bri-bar" aria-hidden="true">
+                                    <span class="bri-seg bri-seg-colors"></span>
+                                    <span class="bri-seg bri-seg-brown"></span>
+                                    <span class="bri-seg bri-seg-black"></span>
+                                </div>
+                                <div class="bri-legend">
+                                    <span>5 colores</span>
+                                    <span>3 cafés</span>
+                                    <span>4 negros</span>
+                                </div>
+                                <p>En los cinturones Café y Negro, las franjas señalan el grado alcanzado. Cada etapa se certifica con evaluación técnica y teórica.</p>
+                            </div>
+                        </div>
+
+                        <div class="belt-detail" id="beltPanel" role="tabpanel" aria-labelledby="beltTab-amarillo" tabindex="0">
+                            <div class="belt-detail-head">
+                                <div class="belt-emblem" aria-hidden="true">
+                                    <span class="belt-swatch belt-amarillo">
+                                        <svg class="belt-svg" viewBox="0 0 120 78" aria-hidden="true" focusable="false">
+                                            <use href="#beltIcon"></use>
+                                            <g class="belt-grade">
+                                                <rect class="grade-stripe" x="86" y="23" width="3.6" height="14" rx=".7"></rect>
+                                                <rect class="grade-stripe" x="94" y="23" width="3.6" height="14" rx=".7"></rect>
+                                                <rect class="grade-stripe" x="102" y="23" width="3.6" height="14" rx=".7"></rect>
+                                                <rect class="grade-stripe" x="110" y="23" width="3.6" height="14" rx=".7"></rect>
+                                            </g>
+                                        </svg>
+                                    </span>
+                                </div>
+                                <div class="belt-title-wrap">
+                                    <div class="belt-rank-row">
+                                        <span class="belt-rank">VIII Grado</span>
+                                        <span class="belt-program-tag"><i class="fas fa-certificate" aria-hidden="true"></i> CKF · Programa oficial</span>
+                                    </div>
+                                    <h3 id="beltName">Cinturón Amarillo</h3>
+                                    <div class="belt-meta">
+                                        <span class="belt-chip"><i class="fas fa-list-check" aria-hidden="true"></i> 10 técnicas</span>
+                                        <span class="belt-chip"><i class="fas fa-layer-group" aria-hidden="true"></i> 2 sets/formas</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="belt-detail-body">
+                                <div class="belt-block belt-block-tech">
+                                    <div class="belt-block-head">
+                                        <h4><i class="fas fa-hand-fist" aria-hidden="true"></i> Técnicas</h4>
+                                        <span class="belt-count">10</span>
+                                        <span class="belt-scroll-hint" id="beltScrollHint" hidden><i class="fas fa-arrows-up-down" aria-hidden="true"></i> Desliza para ver todas</span>
+                                    </div>
+                                    <ol class="tech-list" id="techList" tabindex="0" aria-label="Técnicas del Cinturón Amarillo">
+                                        <li data-tech="0"><span class="tech-num">01</span><span class="tech-text"><span class="tech-en">Delayed Sword</span><span class="tech-es">Puñetazo Derecho Stf.</span></span></li>
+                                        <li data-tech="1"><span class="tech-num">02</span><span class="tech-text"><span class="tech-en">Aggressive Twins</span><span class="tech-es">Empujón Ambas Manos</span></span></li>
+                                        <li data-tech="2"><span class="tech-num">03</span><span class="tech-text"><span class="tech-en">Sword of Destruction</span><span class="tech-es">Puñetazo izquierdo circ/dir Stf.</span></span></li>
+                                        <li data-tech="3"><span class="tech-num">04</span><span class="tech-text"><span class="tech-en">Deflecting Hammer</span><span class="tech-es">Patada Derecha Stf.</span></span></li>
+                                        <li data-tech="4"><span class="tech-num">05</span><span class="tech-text"><span class="tech-en">Spreading Branch</span><span class="tech-es">Abrazo oso brazos apresados</span></span></li>
+                                        <li data-tech="5"><span class="tech-num">06</span><span class="tech-text"><span class="tech-en">The Pincher</span><span class="tech-es">Candado cuello con brazo derecho</span></span></li>
+                                        <li data-tech="6"><span class="tech-num">07</span><span class="tech-text"><span class="tech-en">Checking the Storm</span><span class="tech-es">Palo derecho Desc. Cabeza Stf.</span></span></li>
+                                        <li data-tech="7"><span class="tech-num">08</span><span class="tech-text"><span class="tech-en">Mace of Aggression</span><span class="tech-es">Agarre solapas tirando</span></span></li>
+                                        <li data-tech="8"><span class="tech-num">09</span><span class="tech-text"><span class="tech-en">Attacking Mace</span><span class="tech-es">Puñetazo derecho directo Stf.</span></span></li>
+                                        <li data-tech="9"><span class="tech-num">10</span><span class="tech-text"><span class="tech-en">Intellectual Departure</span><span class="tech-es">Patada derecha</span></span></li>
+                                    </ol>
+                                </div>
+
+                                <div class="belt-detail-side">
+                                    <div class="belt-block">
+                                        <div class="belt-block-head">
+                                            <h4><i class="fas fa-layer-group" aria-hidden="true"></i> Sets y Formas</h4>
+                                        </div>
+                                        <ul class="program-list" id="setFormList">
+                                            <li data-set="0"><i class="fas fa-angles-right" aria-hidden="true"></i><span>Star Block Set I</span></li>
+                                            <li data-set="1"><i class="fas fa-angles-right" aria-hidden="true"></i><span>Short Form I</span></li>
+                                        </ul>
+                                    </div>
+
+                                    <div class="belt-block">
+                                        <div class="belt-block-head">
+                                            <h4><i class="fas fa-book-open" aria-hidden="true"></i> Teoría</h4>
+                                        </div>
+                                        <ul class="program-list" id="theoryList">
+                                            <li data-theory="0"><i class="fas fa-circle-dot" aria-hidden="true"></i><span>Significado de la Insignia</span></li>
+                                            <li data-theory="1"><i class="fas fa-circle-dot" aria-hidden="true"></i><span>¿Qué enseña Short Form I?</span></li>
+                                            <li data-theory="2"><i class="fas fa-circle-dot" aria-hidden="true"></i><span>¿Qué contiene Short Form I?</span></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="program-foot">
+                        <p><i class="fas fa-circle-info" aria-hidden="true"></i> Contenido basado en el programa oficial CKF / IVKS.</p>
+                    </div>
+                </div>
+
+                <p class="visually-hidden" id="beltStatus" role="status" aria-live="polite"></p>
+
+                <div class="program-cta reveal">
+                    <div>
+                        <span class="kicker">Progresión oficial CKF</span>
+                        <h3>Tu próximo grado se construye clase a clase</h3>
+                    </div>
+                    <a href="#contacto" class="btn">Comienza tu camino <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+                </div>
+            </div>
+        </section>
+
         <!-- BANNER ESPECIAL NAVIDAD: REGALA DISCIPLINA -->
         <section class="gift-section reveal" aria-label="Especial de Navidad">
             <div class="gift-card-banner">
@@ -4328,7 +6054,7 @@
             <div class="schedule-kanji" aria-hidden="true">時間</div>
             <div class="schedule-container">
                 <div class="section-head reveal">
-                    <span class="eyebrow">03 · Horarios</span>
+                    <span class="eyebrow">04 · Horarios</span>
                     <h2 class="section-title">Horarios de Clases</h2>
                 </div>
 
@@ -4393,7 +6119,7 @@
         <!-- INSTRUCTOR -->
         <section id="instructores" class="section">
             <div class="section-head reveal">
-                <span class="eyebrow">04 · Instructor</span>
+                <span class="eyebrow">05 · Instructor</span>
                 <h2 class="section-title">Nuestro Instructor</h2>
             </div>
 
@@ -4482,7 +6208,7 @@
 
             <div class="section-inner">
                 <div class="section-head reveal">
-                    <span class="eyebrow">05 · Nuestro Credo</span>
+                    <span class="eyebrow">06 · Nuestro Credo</span>
                     <h2 class="section-title">El Juramento del Kenpo</h2>
                     <p class="lead">El lema que cada practicante lleva en el espíritu: la fuerza nace en la técnica, la humildad y el honor.</p>
                 </div>
@@ -4525,7 +6251,7 @@
         <!-- FAQ -->
         <section id="faq" class="section">
             <div class="section-head reveal">
-                <span class="eyebrow">06 · Preguntas Frecuentes</span>
+                <span class="eyebrow">07 · Preguntas Frecuentes</span>
                 <h2 class="section-title">Preguntas Frecuentes</h2>
             </div>
 
@@ -4601,7 +6327,7 @@
         <section id="federacion" class="section-full ckf-section">
             <div class="ckf-kanji" aria-hidden="true">武</div>
             <div class="section-inner reveal">
-                <span class="eyebrow">07 · Respaldo Oficial</span>
+                <span class="eyebrow">08 · Respaldo Oficial</span>
                 <h2>Avalado por la Chinese Karate Federation (CKF)</h2>
                 <p>Pertenecer a la CKF nos otorga el respaldo de una organización sólida, fomentando la hermandad entre dojos, seminarios oficiales y un riguroso programa de grados internacionales.</p>
 
@@ -4633,7 +6359,7 @@
         <!-- CONTACTO -->
         <section id="contacto" class="section">
             <div class="section-head reveal">
-                <span class="eyebrow">08 · Contacto</span>
+                <span class="eyebrow">09 · Contacto</span>
                 <h2 class="section-title">Contáctanos</h2>
                 <p class="lead">¿Listo para dar el primer paso? Escríbenos y coordinemos tu clase de prueba.</p>
             </div>
@@ -4778,6 +6504,7 @@
                 <ul>
                     <li><a href="#nosotros">Nosotros</a></li>
                     <li><a href="#programas">Programas</a></li>
+                    <li><a href="#programa-tecnico">Programa técnico</a></li>
                     <li><a href="#horarios">Horarios</a></li>
                     <li><a href="#instructores">Instructor</a></li>
                     <li><a href="#credo">Credo</a></li>
@@ -5064,6 +6791,707 @@
                     }
                 });
             });
+
+            /* ---------- PROGRAMA TÉCNICO INTERACTIVO ---------- */
+            const PROGRAM_BELTS = [
+                {
+                    id: "amarillo",
+                    name: "Cinturón Amarillo",
+                    grade: "VIII Grado",
+                    role: "",
+                    badge: "10 técnicas",
+                    color: "belt-amarillo",
+                    stripes: 0,
+                    techniques: [
+                        { en: "Delayed Sword", es: "Puñetazo Derecho Stf." },
+                        { en: "Aggressive Twins", es: "Empujón Ambas Manos" },
+                        { en: "Sword of Destruction", es: "Puñetazo izquierdo circ/dir Stf." },
+                        { en: "Deflecting Hammer", es: "Patada Derecha Stf." },
+                        { en: "Spreading Branch", es: "Abrazo oso brazos apresados" },
+                        { en: "The Pincher", es: "Candado cuello con brazo derecho" },
+                        { en: "Checking the Storm", es: "Palo derecho Desc. Cabeza Stf." },
+                        { en: "Mace of Aggression", es: "Agarre solapas tirando" },
+                        { en: "Attacking Mace", es: "Puñetazo derecho directo Stf." },
+                        { en: "Intellectual Departure", es: "Patada derecha" }
+                    ],
+                    sets: ["Star Block Set I", "Short Form I"],
+                    theory: ["Significado de la Insignia", "¿Qué enseña Short Form I?", "¿Qué contiene Short Form I?"],
+                    note: ""
+                },
+                {
+                    id: "naranjo",
+                    name: "Cinturón Naranjo",
+                    grade: "VII Grado",
+                    role: "",
+                    badge: "12 técnicas",
+                    color: "belt-naranjo",
+                    stripes: 0,
+                    techniques: [
+                        { en: "Clutching Feathers", es: "Mano izquierda agarre de pelo" },
+                        { en: "Triggered Salute", es: "Empujón Frontal con mano derecha" },
+                        { en: "Dance of Death", es: "Puñetazo derecho directo Stf." },
+                        { en: "Gift of Destruction", es: "Apretón de mano" },
+                        { en: "Locking Horns", es: "Candado cuello brazos paralelos" },
+                        { en: "Lone Kimono", es: "Agarre Solapa c/izq. mismo lado" },
+                        { en: "Glancing Salute", es: "Empujón cruzado con mano der." },
+                        { en: "Five Swords", es: "Puñetazo circular derecho Stf." },
+                        { en: "Scraping Hoof", es: "Nelson total" },
+                        { en: "Grip of Death", es: "Candado al cuello con brazo der." },
+                        { en: "Crossing Talon", es: "Tomada muñeca cruzada der." },
+                        { en: "Shielding Hammer", es: "Gancho izquierdo" }
+                    ],
+                    sets: ["Stance Set I", "Short Form I (derecho e izquierdo)", "Long Form I"],
+                    theory: ["Significado de la Insignia · Posiciones", "Nombre y Referencia", "¿Qué enseña Long Form I?", "¿Qué contiene Long Form I?"],
+                    note: ""
+                },
+                {
+                    id: "purpura",
+                    name: "Cinturón Púrpura",
+                    grade: "VI Grado",
+                    role: "",
+                    badge: "12 técnicas",
+                    color: "belt-purpura",
+                    stripes: 0,
+                    techniques: [
+                        { en: "Thrusting Salute", es: "Patada derecha Stf." },
+                        { en: "Striking Serpent's Head", es: "Abrazo oso con brazos libres" },
+                        { en: "Locked Wing", es: "Candado al brazo derecho c/der." },
+                        { en: "Obscure Wing", es: "Agarre con Hombro derecho c/izq." },
+                        { en: "Reversing Mace", es: "Puñetazo izquierdo directo Stf." },
+                        { en: "Buckling Branch", es: "Patada izquierda Stf." },
+                        { en: "Thrusting Prong", es: "Abrazo de oso frontal, brazos tomados" },
+                        { en: "Twisted Twig", es: "Llave de muñeca frontal" },
+                        { en: "Obscure Sword", es: "Agarre hombro derecho c/izq." },
+                        { en: "Repeating Mace", es: "Empujón con mano izquierda" },
+                        { en: "Raining Claw", es: "Uppercut derecho" },
+                        { en: "Crashing Wings", es: "Abrazo de oso posterior, brazos libres" }
+                    ],
+                    sets: ["Coordination Set I", "Short Form II"],
+                    theory: ["Historia del Ed Parker's American Kenpo", "¿Qué es Kenpo Karate?", "Patrón Universal", "¿Qué enseña Short Form II?", "¿Qué contiene Short Form II?"],
+                    note: ""
+                },
+                {
+                    id: "azul",
+                    name: "Cinturón Azul",
+                    grade: "V Grado",
+                    role: "",
+                    badge: "16 técnicas",
+                    color: "belt-azul",
+                    stripes: 0,
+                    techniques: [
+                        { en: "Captured Leaves", es: "Llave de dedos, costado derecho" },
+                        { en: "Evading the Storm", es: "Palo Derecho desc. cabeza Stf." },
+                        { en: "Twirling Wings", es: "Tomada Hombros 2 manos brazos rígidos" },
+                        { en: "Snapping Twig", es: "Empujón frontal izq. al pecho" },
+                        { en: "Leaping Crane", es: "Puñetazo derecho Stf." },
+                        { en: "Crushing Hammer", es: "Abrazo de oso posterior, brazos tomados" },
+                        { en: "Circling Wing", es: "Estrangulamiento posterior con ambas manos" },
+                        { en: "Calming the Storm", es: "Palo circular interior der. Stf." },
+                        { en: "Charging Ram", es: "Tackle" },
+                        { en: "Parting Wings", es: "Empujón ambas manos" },
+                        { en: "Thundering Hammers", es: "Puñetazo derecho Stf." },
+                        { en: "Squeezing the Peach", es: "Abrazo de oso posterior, brazos tomados" },
+                        { en: "Bow of Compulsion", es: "Candado muñeca sobre pecho oponente" },
+                        { en: "Obstructing the Storm", es: "Palo derecho desc. cabeza Stf." },
+                        { en: "Darting Mace", es: "Tomada muñeca der. c/ambas manos" },
+                        { en: "Shield and Sword", es: "Puñetazo izquierdo Stf." }
+                    ],
+                    sets: ["Kicking Set I", "Striking Set I", "Long Form II"],
+                    theory: ["Tres llaves maestras", "Principios de fuerza", "Zonas de Dimensión", "Focus", "¿Qué enseña Long Form II?", "¿Qué contiene Long Form II?"],
+                    note: ""
+                },
+                {
+                    id: "verde",
+                    name: "Cinturón Verde",
+                    grade: "IV Grado",
+                    role: "",
+                    badge: "20 técnicas",
+                    color: "belt-verde",
+                    stripes: 0,
+                    techniques: [
+                        { en: "Destructive Twins", es: "Estrangula c/ambas manos tirando" },
+                        { en: "Crossed Twigs", es: "Agarre de muñecas c/ambas manos" },
+                        { en: "Conquering Shield", es: "Tomada Solapa c/izq. brazo rígido" },
+                        { en: "Wings of Silk", es: "Candado a los dos brazos" },
+                        { en: "Swinging Pendulum", es: "Patada circular" },
+                        { en: "Gift in Return", es: "Apretón de mano" },
+                        { en: "Cross of Destruction", es: "Estrangulamiento con ambas manos posterior" },
+                        { en: "Twin Kimono", es: "Agarre de solapa ambas manos frontal" },
+                        { en: "Hooking Wings", es: "Empujón bajo ambas manos" },
+                        { en: "Sleeper", es: "Puñetazo directo derecho Stf." },
+                        { en: "Spiraling Twig", es: "Abrazo oso brazos libres" },
+                        { en: "Flight to Freedom", es: "Candado brazo chequea c/izq." },
+                        { en: "Begging Hands", es: "Agarre muñecas ambas manos" },
+                        { en: "Flashing Wings", es: "Puñetazo Derecho Stf." },
+                        { en: "Repeated Devastation", es: "Nelson Total" },
+                        { en: "Entangled Wing", es: "Llave al brazo frontal" },
+                        { en: "Defying the Storm", es: "Palo Circular interior der. Stf." },
+                        { en: "Raking Mace", es: "—" },
+                        { en: "Thrusting Wedge", es: "Empujón alto ambas manos" },
+                        { en: "Shield and Mace", es: "Puñetazo derecho Stf." }
+                    ],
+                    sets: ["Finger Set I", "Coordination Set II (optativo)", "Short Form III"],
+                    theory: ["Velocidades", "La defensa personal y sus tres fases", "Insert y Grafting (formulation)", "Ocho consideraciones", "¿Qué enseña Short Form III?", "¿Qué contiene Short Form III?"],
+                    note: ""
+                },
+                {
+                    id: "cafe3",
+                    name: "Cinturón Café 3ro",
+                    grade: "III Grado",
+                    role: "",
+                    badge: "28 técnicas",
+                    color: "belt-cafe",
+                    stripes: 3,
+                    techniques: [
+                        { en: "Blinding Sacrifice", es: "Agarre c/ambas manos o estrangulamiento" },
+                        { en: "Circling Fans", es: "Combinación puño izq./der." },
+                        { en: "Falcons of Force", es: "Tomada hombro por ambos lados" },
+                        { en: "The Bear and the Ram", es: "Fr. puño der. / atr. abrazo oso brazos libres" },
+                        { en: "Glancing Spear", es: "Tomada muñeca der. c/izq. mismo lado" },
+                        { en: "Raining Lance", es: "Cuchillazo der. desc. Stf. sobre cabeza" },
+                        { en: "Dominating Circles", es: "Agarre solapa der. mano der." },
+                        { en: "Desperate Falcon", es: "Agarre frontal de ambas muñecas" },
+                        { en: "Tripping Arrow", es: "Abrazo de oso frontal, brazos libres" },
+                        { en: "Fallen Cross", es: "Estrangulamiento ambas manos, posterior" },
+                        { en: "Returning Storm", es: "Palo interior circular y de revés" },
+                        { en: "Flashing Mace", es: "Puñetazo derecho Stf." },
+                        { en: "Hugging Pendulum", es: "Patada lateral derecha penetrante" },
+                        { en: "Courting the Tiger", es: "Brazos agarrados ambos lados" },
+                        { en: "Gathering Clouds", es: "Puñetazo derecho Stf." },
+                        { en: "Thrust into Darkness", es: "Puñetazo posterior derecho" },
+                        { en: "Gripping Talon", es: "Agarre directo muñeca der. c/izq." },
+                        { en: "Snaking Talon", es: "Empujón ambas manos" },
+                        { en: "Circling the Horizon", es: "Puñetazo derecho Stf." },
+                        { en: "Retreating Pendulum", es: "Patada talón penetrante derecha" },
+                        { en: "Alternating Mace (Programa IKKA)", es: "Empujón ambas manos" },
+                        { en: "Captured Twigs (Programa IKKA)", es: "Abrazo oso brazos apresados" },
+                        { en: "Grasp of Death (Programa IKKA)", es: "Candado cuello con brazo derecho" },
+                        { en: "Checking the Storm (Programa CKF)", es: "Palo derecho Desc. Cabeza Stf." },
+                        { en: "Sword and Hammer (Programa IKKA)", es: "Agarre hombro mano izquierda" },
+                        { en: "Darting Leaves", es: "Puñetazo frontal derecho cruzado" },
+                        { en: "Scraping Hoof (Complementaria)", es: "Intento de tomada nelson" },
+                        { en: "Crossing Talon (Complementaria)", es: "Tomada muñeca cruzada der." }
+                    ],
+                    sets: ["Star Block Set II (optativo)", "Stance Set II (optativo)", "Long Form III"],
+                    theory: ["Principios fundamentales", "Relación de sistemas en artes marciales", "Nombre y referencia", "Ocho consideraciones", "¿Qué enseña Long Form III?", "¿Qué contiene Long Form III?"],
+                    note: ""
+                },
+                {
+                    id: "cafe2",
+                    name: "Cinturón Café 2do",
+                    grade: "II Grado",
+                    role: "",
+                    badge: "20 técnicas",
+                    color: "belt-cafe",
+                    stripes: 2,
+                    techniques: [
+                        { en: "Gift of Destiny", es: "Apretón de mano" },
+                        { en: "The Ram and the Eagle", es: "Fr. puño der. / atr. agarre solapa" },
+                        { en: "Glancing Lance", es: "Cuchillo frontal derecho" },
+                        { en: "Broken Ram", es: "Tackle" },
+                        { en: "Twist of Fate", es: "Empujón ambas manos" },
+                        { en: "Circling Destruction", es: "Puñetazo izq. Stf." },
+                        { en: "Squatting Sacrifice", es: "Abrazo de oso posterior, brazos libres" },
+                        { en: "Protecting Fans", es: "Comb. puños izq/der pierna izq. fr." },
+                        { en: "Escape from Death", es: "Estrangulamiento posterior derecho" },
+                        { en: "Obscure Claws", es: "Agarre hombro c/izq." },
+                        { en: "Circles of Protection", es: "Golpe desc. der. Stf." },
+                        { en: "Heavenly Ascent", es: "Estrangular 2 manos, brazos rectos" },
+                        { en: "Brushing the Storm", es: "Palo desc. der. cabeza Stf." },
+                        { en: "Menacing Twirl", es: "Agarre cinturón c/izq." },
+                        { en: "Taming the Mace", es: "Puñetazo derecho Stf." },
+                        { en: "Detour from Doom", es: "Patada circular der." },
+                        { en: "Cross of Death", es: "Estrangulan 2 manos cruzadas" },
+                        { en: "Capturing the Storm", es: "Palo desc. der. cabeza Stf." },
+                        { en: "Encounter with Danger", es: "Empujón frontal con ambas manos" },
+                        { en: "Kneel of Compulsion", es: "Puñetazo der. Stf." }
+                    ],
+                    sets: ["Finger Set II (optativo)", "Striking Set II (optativo)", "Two Man Set"],
+                    theory: ["Conceptos y principios básicos del 1ro al 7mo", "Posiciones"],
+                    note: ""
+                },
+                {
+                    id: "cafe1",
+                    name: "Cinturón Café 1ro",
+                    grade: "I Grado",
+                    role: "",
+                    badge: "20 técnicas",
+                    color: "belt-cafe",
+                    stripes: 1,
+                    techniques: [
+                        { en: "Circle of Doom", es: "Patada frontal der." },
+                        { en: "Broken Gift", es: "Apretón mano" },
+                        { en: "Securing the Storm", es: "Palo Circular interior der. Stf." },
+                        { en: "Intercepting the Ram", es: "Tackle" },
+                        { en: "Leap from Danger", es: "Empujón posterior ambas manos" },
+                        { en: "Glancing Wing", es: "Uppercut izquierdo" },
+                        { en: "Twirling Sacrifice", es: "Nelson Total" },
+                        { en: "Clipping the Storm", es: "Puntada con palo der. penetrante" },
+                        { en: "Back Breaker", es: "Ataque de puño frontal por costado derecho" },
+                        { en: "Rotating Destruction", es: "Patadas der. fr. snap / izq. spinning back" },
+                        { en: "Destructive Kneel", es: "Puñetazo der. Stf." },
+                        { en: "Dance of Darkness", es: "Patada der. seguida por puño der." },
+                        { en: "Deceptive Panther", es: "Patadas 2 der. fr. snap baja / circ. alta" },
+                        { en: "Escape from Darkness", es: "Puñetazo posterior derecho por lado izquierdo" },
+                        { en: "Grasping Eagles", es: "Agarres frontal solapa der. / agarre hombro post. der." },
+                        { en: "Unwinding Pendulum", es: "Patada der. seguida por puño der." },
+                        { en: "Gathering of the Snakes", es: "Fr. puño izq. / después atrás puño der." },
+                        { en: "Thrusting Lance", es: "Cuchillo frontal, brazos relajados" },
+                        { en: "Unfolding the Dark", es: "Puño izq. Stf. desde der. por atrás" },
+                        { en: "Destructive Fans", es: "Puñetazo der. c/pierna der. fr." }
+                    ],
+                    sets: ["Staff Set", "Short Form IV"],
+                    theory: ["Conceptos y principios básicos del 7mo al 14to", "Alfabeto y Plegaria del Cinturón Negro", "¿Qué enseña Short Form IV?", "¿Qué contiene Short Form IV?"],
+                    note: ""
+                },
+                {
+                    id: "negro1",
+                    name: "Cinturón Negro I",
+                    grade: "I Grado",
+                    role: "Junior Instructor",
+                    badge: "24 técnicas",
+                    color: "belt-negro",
+                    stripes: 1,
+                    techniques: [
+                        { en: "Marriage of the Rams", es: "Agarre hombros ambos lados cerca" },
+                        { en: "Prance of the Tiger", es: "Uppercut der. Stf. desde el costado derecho" },
+                        { en: "Bowing to Buddha", es: "Patada circular derecha (de rodillas)" },
+                        { en: "Defensive Cross", es: "Patada der. Snap" },
+                        { en: "Parting of the Snakes", es: "Puño frontal derecho e intento por atrás" },
+                        { en: "Piercing Lance", es: "Cuchillo frontal, brazos arriba" },
+                        { en: "Leap of Death", es: "Puñetazo Derecho Stf." },
+                        { en: "Entwined Maces", es: "Puños fr. izq./der. pierna izq. frente" },
+                        { en: "Reprimanding the Bears", es: "Fr. puño der. / atr. abrazo oso brazos libres" },
+                        { en: "Twirling Hammers", es: "Puñetazo izq. Stf." },
+                        { en: "Snakes of Wisdom", es: "Agarre hombros ambos lados" },
+                        { en: "Falling Falcon", es: "Agarra der. solapa mismo lado" },
+                        { en: "Broken Rod", es: "Pistola con mano derecha posterior" },
+                        { en: "Capturing the Rod", es: "Pistola en der. altura pecho, forma atraco" },
+                        { en: "Defying the Rod", es: "Pistola en der. en forma de atraco" },
+                        { en: "Twisted Rod", es: "Pistola en der. en forma de atraco" },
+                        { en: "Escape from the Storm", es: "Bastón desc. der. cabeza" },
+                        { en: "Fatal Deviation", es: "Puños der./izq. pierna izq. frente" },
+                        { en: "Entwined Lance", es: "Cuchillazo der. Thrust." },
+                        { en: "Circling the Storm", es: "Palo frontal empujante derecho" },
+                        { en: "Unfurling Crane", es: "Comb. puño der./izq. c/der. fr.", opt: true },
+                        { en: "Fatal Cross", es: "2 manos, intento agarre / empujón bajo", opt: true },
+                        { en: "Circling Windmills", es: "Empujón manos seguido puño der.", opt: true },
+                        { en: "Reversing Circles", es: "Patada circ. izq. seguido puño izq.", opt: true }
+                    ],
+                    sets: ["Kicking Set II (optativo)", "Form IV"],
+                    theory: ["Conceptos y principios básicos del 14to al 21ero", "Tesis y Form (creación personal)", "¿Qué enseña Form IV?", "¿Qué contiene Form IV?"],
+                    note: ""
+                },
+                {
+                    id: "negro2",
+                    name: "Cinturón Negro II",
+                    grade: "II Grado",
+                    role: "Associate Instructor",
+                    badge: "Extensiones",
+                    color: "belt-negro",
+                    stripes: 2,
+                    techniques: [
+                        { en: "Orange Belt Extensions", es: "Extensiones sobre las técnicas de Cinturón Naranjo" }
+                    ],
+                    sets: ["Form V"],
+                    theory: ["¿Qué enseña Form V?", "¿Qué contiene Form V?"],
+                    note: "Este grado profundiza y amplía técnicas ya aprendidas («extensiones») en vez de incorporar técnicas completamente nuevas."
+                },
+                {
+                    id: "negro3",
+                    name: "Cinturón Negro III",
+                    grade: "III Grado",
+                    role: "Head Instructor",
+                    badge: "Extensiones",
+                    color: "belt-negro",
+                    stripes: 3,
+                    techniques: [
+                        { en: "Purple Belt Extensions", es: "Extensiones sobre las técnicas de Cinturón Púrpura" }
+                    ],
+                    sets: ["Form VI"],
+                    theory: ["¿Qué enseña Form VI?", "¿Qué contiene Form VI?"],
+                    note: "Este grado profundiza y amplía técnicas ya aprendidas («extensiones») en vez de incorporar técnicas completamente nuevas."
+                },
+                {
+                    id: "negro4",
+                    name: "Cinturón Negro IV",
+                    grade: "IV Grado",
+                    role: "Senior Instructor",
+                    badge: "Sets y armas",
+                    color: "belt-negro",
+                    stripes: 4,
+                    techniques: [],
+                    sets: [
+                        "Weapon – 2 Man Set / Empty Hand – 2 Man Set (combo set)",
+                        "Firearms Training (mayores de 18 años, previa autorización)",
+                        "Defensive Tactics – Club Basic #1",
+                        "Weapon Defense – Control / Disarm / Technique Entries (formulation)",
+                        "Form VI"
+                    ],
+                    theory: [],
+                    note: "Certificación de instructor senior: sin técnicas numeradas propias; el programa se centra en sets de armas, defensa táctica y formulación."
+                }
+            ];
+
+            const programPanel = $('#beltPanel');
+            const programPicker = $('.belt-picker');
+
+            if (programPanel && programPicker) {
+                const beltTabs = $$('.belt-option', programPicker);
+                const beltMap = new Map(PROGRAM_BELTS.map(belt => [belt.id, belt]));
+                const programStatus = $('#beltStatus');
+                const normalizeText = (value) => (value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+
+                const beltSwatch = (belt) => `
+                    <span class="belt-swatch ${belt.color}${belt.stripes ? ' stripes-' + belt.stripes : ''}" aria-hidden="true">
+                        <svg class="belt-svg" viewBox="0 0 120 78" aria-hidden="true" focusable="false">
+                            <use href="#beltIcon"></use>
+                            <g class="belt-grade">
+                                <rect class="grade-stripe" x="86" y="23" width="3.6" height="14" rx=".7"></rect>
+                                <rect class="grade-stripe" x="94" y="23" width="3.6" height="14" rx=".7"></rect>
+                                <rect class="grade-stripe" x="102" y="23" width="3.6" height="14" rx=".7"></rect>
+                                <rect class="grade-stripe" x="110" y="23" width="3.6" height="14" rx=".7"></rect>
+                            </g>
+                        </svg>
+                    </span>`;
+
+                const renderProgramList = (items, kind) => {
+                    if (!items.length) return '';
+                    const listId = kind === 'set' ? 'setFormList' : 'theoryList';
+                    const icon = kind === 'set' ? 'fa-angles-right' : 'fa-circle-dot';
+                    return `<ul class="program-list" id="${listId}">${items.map((item, index) => `
+                        <li data-${kind}="${index}"><i class="fas ${icon}" aria-hidden="true"></i><span>${item}</span></li>`).join('')}</ul>`;
+                };
+
+                const renderTechniques = (belt) => {
+                    if (!belt.techniques.length) {
+                        return `<div class="tech-empty"><i class="fas fa-shield-halved" aria-hidden="true"></i><p><strong>Certificación de instructor.</strong> Este grado se centra en sets de armas, defensa táctica y formulación. Revisa el detalle en «Sets y Formas».</p></div>`;
+                    }
+                    return `<ol class="tech-list" id="techList" tabindex="0" aria-label="Técnicas del ${belt.name}">${belt.techniques.map((tech, index) => `
+                        <li data-tech="${index}">
+                            <span class="tech-num">${String(index + 1).padStart(2, '0')}</span>
+                            <span class="tech-text">
+                                <span class="tech-en">${tech.en}${tech.opt ? '<span class="tech-flag">Opcional</span>' : ''}</span>
+                                ${tech.es && tech.es !== '—' ? `<span class="tech-es">${tech.es}</span>` : ''}
+                            </span>
+                        </li>`).join('')}</ol>`;
+                };
+
+                const renderBelt = (belt) => {
+                    const setsHTML = renderProgramList(belt.sets, 'set');
+                    const theoryHTML = renderProgramList(belt.theory, 'theory');
+
+                    programPanel.innerHTML = `
+                        <div class="belt-detail-head">
+                            <div class="belt-emblem" aria-hidden="true">${beltSwatch(belt)}</div>
+                            <div class="belt-title-wrap">
+                                <div class="belt-rank-row">
+                                    <span class="belt-rank">${belt.grade}</span>
+                                    ${belt.role ? `<span class="belt-role">${belt.role}</span>` : ''}
+                                    <span class="belt-program-tag"><i class="fas fa-certificate" aria-hidden="true"></i> CKF · Programa oficial</span>
+                                </div>
+                                <h3 id="beltName">${belt.name}</h3>
+                                <div class="belt-meta">
+                                    <span class="belt-chip"><i class="fas fa-list-check" aria-hidden="true"></i> ${belt.badge}</span>
+                                    <span class="belt-chip"><i class="fas fa-layer-group" aria-hidden="true"></i> ${belt.sets.length} ${belt.sets.length === 1 ? 'set/forma' : 'sets/formas'}</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="belt-detail-body">
+                            <div class="belt-block belt-block-tech">
+                                <div class="belt-block-head">
+                                    <h4><i class="fas fa-hand-fist" aria-hidden="true"></i> Técnicas</h4>
+                                    ${belt.techniques.length ? `<span class="belt-count">${belt.techniques.length}</span>` : ''}
+                                    <span class="belt-scroll-hint" id="beltScrollHint" hidden><i class="fas fa-arrows-up-down" aria-hidden="true"></i> Desliza para ver todas</span>
+                                </div>
+                                ${renderTechniques(belt)}
+                            </div>
+                            ${setsHTML || theoryHTML ? `<div class="belt-detail-side">
+                                ${setsHTML ? `<div class="belt-block"><div class="belt-block-head"><h4><i class="fas fa-layer-group" aria-hidden="true"></i> Sets y Formas</h4></div>${setsHTML}</div>` : ''}
+                                ${theoryHTML ? `<div class="belt-block"><div class="belt-block-head"><h4><i class="fas fa-book-open" aria-hidden="true"></i> Teoría</h4></div>${theoryHTML}</div>` : ''}
+                            </div>` : ''}
+                        </div>
+                        ${belt.note ? `<p class="belt-note"><i class="fas fa-circle-info" aria-hidden="true"></i> <span>${belt.note}</span></p>` : ''}
+                    `;
+                };
+
+                const updateScrollHint = () => {
+                    const list = $('#techList');
+                    const hint = $('#beltScrollHint');
+                    if (!list || !hint) return;
+                    requestAnimationFrame(() => {
+                        hint.hidden = list.scrollHeight <= list.clientHeight + 6;
+                    });
+                };
+
+                const syncProgramLayout = () => {
+                    const horizontal = window.matchMedia('(max-width: 1200px)').matches;
+                    programPicker.setAttribute('aria-orientation', horizontal ? 'horizontal' : 'vertical');
+                    updateScrollHint();
+                };
+
+                let programResizeTimer;
+                window.addEventListener('resize', () => {
+                    clearTimeout(programResizeTimer);
+                    programResizeTimer = setTimeout(syncProgramLayout, 150);
+                });
+
+                const highlightProgramItem = (target) => {
+                    if (!target) return;
+                    target.classList.add('is-match');
+                    target.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                    setTimeout(() => target.classList.remove('is-match'), 3200);
+                };
+
+                const selectBelt = (id, options = {}) => {
+                    const belt = beltMap.get(id);
+                    if (!belt) return;
+
+                    beltTabs.forEach(tab => {
+                        const isActive = tab.dataset.belt === id;
+                        tab.setAttribute('aria-selected', String(isActive));
+                        tab.tabIndex = isActive ? 0 : -1;
+                    });
+
+                    programPanel.setAttribute('aria-labelledby', 'beltTab-' + id);
+                    renderBelt(belt);
+                    programPanel.classList.remove('belt-pop');
+                    if (options.animate !== false) {
+                        void programPanel.offsetWidth;
+                        programPanel.classList.add('belt-pop');
+                    }
+
+                    if (programStatus) {
+                        programStatus.textContent = `${belt.name}, ${belt.grade}${belt.role ? ', ' + belt.role : ''}, ${belt.badge}.`;
+                    }
+
+                    updateScrollHint();
+
+                    if (options.highlight) {
+                        const selector = options.highlight.kind === 'tech'
+                            ? `[data-tech="${options.highlight.index}"]`
+                            : options.highlight.kind === 'set'
+                                ? `[data-set="${options.highlight.index}"]`
+                                : `[data-theory="${options.highlight.index}"]`;
+                        setTimeout(() => highlightProgramItem(programPanel.querySelector(selector)), 90);
+                    }
+
+                    if (options.scroll) {
+                        programPanel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    }
+                };
+
+                beltTabs.forEach(tab => {
+                    tab.addEventListener('click', () => selectBelt(tab.dataset.belt));
+                });
+
+                programPicker.addEventListener('keydown', (event) => {
+                    const tabs = Array.from(programPicker.querySelectorAll('.belt-option'));
+                    const currentIndex = tabs.indexOf(document.activeElement);
+                    if (currentIndex === -1) return;
+
+                    let nextIndex = null;
+                    if (event.key === 'ArrowDown' || event.key === 'ArrowRight') nextIndex = (currentIndex + 1) % tabs.length;
+                    else if (event.key === 'ArrowUp' || event.key === 'ArrowLeft') nextIndex = (currentIndex - 1 + tabs.length) % tabs.length;
+                    else if (event.key === 'Home') nextIndex = 0;
+                    else if (event.key === 'End') nextIndex = tabs.length - 1;
+                    if (nextIndex === null) return;
+
+                    event.preventDefault();
+                    tabs[nextIndex].focus();
+                    selectBelt(tabs[nextIndex].dataset.belt);
+                });
+
+                /* Buscador del programa técnico */
+                const searchInput = $('#programSearch');
+                const searchResults = $('#programSearchResults');
+                const searchClear = $('#programSearchClear');
+                const searchStatus = $('#programSearchStatus');
+
+                const searchIndex = [];
+                PROGRAM_BELTS.forEach(belt => {
+                    searchIndex.push({
+                        beltId: belt.id,
+                        kind: 'belt',
+                        index: -1,
+                        title: belt.name,
+                        subtitle: `${belt.grade}${belt.role ? ' · ' + belt.role : ''}`,
+                        type: 'Cinturón',
+                        haystack: normalizeText(`${belt.name} ${belt.grade} ${belt.role || ''} ${belt.badge}`)
+                    });
+                    belt.techniques.forEach((tech, index) => {
+                        searchIndex.push({
+                            beltId: belt.id,
+                            kind: 'tech',
+                            index,
+                            title: tech.en,
+                            subtitle: tech.es && tech.es !== '—' ? tech.es : belt.name,
+                            type: 'Técnica',
+                            haystack: normalizeText(`${tech.en} ${tech.es}`)
+                        });
+                    });
+                    belt.sets.forEach((item, index) => {
+                        searchIndex.push({
+                            beltId: belt.id,
+                            kind: 'set',
+                            index,
+                            title: item,
+                            subtitle: belt.name,
+                            type: 'Set / Forma',
+                            haystack: normalizeText(item)
+                        });
+                    });
+                    belt.theory.forEach((item, index) => {
+                        searchIndex.push({
+                            beltId: belt.id,
+                            kind: 'theory',
+                            index,
+                            title: item,
+                            subtitle: belt.name,
+                            type: 'Teoría',
+                            haystack: normalizeText(item)
+                        });
+                    });
+                });
+
+                const closeSearch = () => {
+                    searchResults.hidden = true;
+                    searchResults.innerHTML = '';
+                };
+
+                const findMatches = (query) => {
+                    const normalizedQuery = normalizeText(query.trim());
+                    const terms = normalizedQuery.split(/\s+/).filter(Boolean);
+                    if (!terms.length) return [];
+                    const typeOrder = { belt: 0, tech: 1, set: 2, theory: 3 };
+
+                    return searchIndex
+                        .filter(entry => terms.every(term => entry.haystack.includes(term)))
+                        .sort((a, b) => {
+                            const aStarts = normalizeText(a.title).startsWith(normalizedQuery) ? 0 : 1;
+                            const bStarts = normalizeText(b.title).startsWith(normalizedQuery) ? 0 : 1;
+                            if (aStarts !== bStarts) return aStarts - bStarts;
+                            if (typeOrder[a.kind] !== typeOrder[b.kind]) return typeOrder[a.kind] - typeOrder[b.kind];
+                            return a.title.localeCompare(b.title, 'es');
+                        });
+                };
+
+                const renderSearch = (query) => {
+                    const trimmed = query.trim();
+                    searchClear.hidden = trimmed.length === 0;
+
+                    if (trimmed.length < 2) {
+                        closeSearch();
+                        if (searchStatus) searchStatus.textContent = '';
+                        return;
+                    }
+
+                    const matches = findMatches(trimmed);
+                    const visible = matches.slice(0, 10);
+
+                    if (searchStatus) {
+                        searchStatus.textContent = matches.length
+                            ? `${matches.length} coincidencia${matches.length === 1 ? '' : 's'} para «${trimmed}».`
+                            : `Sin coincidencias para «${trimmed}».`;
+                    }
+
+                    searchResults.innerHTML = `
+                        <p class="search-summary"><span>${matches.length ? `${matches.length} coincidencia${matches.length === 1 ? '' : 's'}` : 'Sin coincidencias'}</span>${matches.length > visible.length ? `<span>Mostrando ${visible.length}</span>` : ''}</p>
+                        ${visible.length ? `<div class="search-list">${visible.map((match, index) => {
+                            const belt = beltMap.get(match.beltId);
+                            const detail = match.kind === 'tech'
+                                ? `${belt.name} · Técnica ${match.index + 1}${match.subtitle ? ' · ' + match.subtitle : ''}`
+                                : match.kind === 'belt'
+                                    ? match.subtitle
+                                    : `${belt.name} · ${match.type}`;
+                            return `
+                                <button type="button" class="search-result" data-result="${index}">
+                                    <span class="s-dot ${belt.color}" aria-hidden="true"></span>
+                                    <span class="s-meta">
+                                        <span class="s-title">${match.title}</span>
+                                        <span class="s-sub">${detail}</span>
+                                    </span>
+                                    <span class="s-type">${match.type}</span>
+                                </button>`;
+                        }).join('')}</div>` : `<p class="search-empty">Prueba con «palo», «patada», «Short Form I» o el nombre de un cinturón.</p>`}
+                    `;
+                    searchResults.hidden = false;
+
+                    $$('.search-result', searchResults).forEach((button, index) => {
+                        button.addEventListener('click', () => {
+                            const match = visible[index];
+                            searchInput.value = '';
+                            searchClear.hidden = true;
+                            closeSearch();
+                            selectBelt(match.beltId, {
+                                scroll: true,
+                                highlight: match.kind === 'belt' ? null : { kind: match.kind, index: match.index }
+                            });
+                        });
+                    });
+                };
+
+                if (searchInput && searchResults && searchClear) {
+                    const reopenSearch = () => {
+                        if (searchResults.hidden && searchInput.value.trim().length >= 2) {
+                            renderSearch(searchInput.value);
+                        }
+                    };
+
+                    searchInput.addEventListener('input', () => renderSearch(searchInput.value));
+                    searchInput.addEventListener('focus', reopenSearch);
+                    searchInput.addEventListener('click', reopenSearch);
+
+                    searchInput.addEventListener('keydown', (event) => {
+                        if (event.key === 'Escape') {
+                            searchInput.value = '';
+                            searchClear.hidden = true;
+                            closeSearch();
+                            return;
+                        }
+                        if (event.key === 'ArrowDown' && !searchResults.hidden) {
+                            const first = $('.search-result', searchResults);
+                            if (first) {
+                                event.preventDefault();
+                                first.focus();
+                            }
+                        }
+                    });
+
+                    searchClear.addEventListener('click', () => {
+                        searchInput.value = '';
+                        searchClear.hidden = true;
+                        closeSearch();
+                        searchInput.focus();
+                    });
+
+                    searchResults.addEventListener('keydown', (event) => {
+                        const items = $$('.search-result', searchResults);
+                        const index = items.indexOf(document.activeElement);
+
+                        if (event.key === 'ArrowDown') {
+                            event.preventDefault();
+                            items[(index + 1) % items.length]?.focus();
+                        } else if (event.key === 'ArrowUp') {
+                            event.preventDefault();
+                            if (index <= 0) searchInput.focus();
+                            else items[index - 1].focus();
+                        } else if (event.key === 'Escape') {
+                            searchInput.value = '';
+                            searchClear.hidden = true;
+                            closeSearch();
+                            searchInput.focus();
+                        }
+                    });
+
+                    document.addEventListener('click', (event) => {
+                        if (!event.target.closest('.program-search')) closeSearch();
+                    });
+                }
+
+                selectBelt('amarillo', { animate: false });
+                syncProgramLayout();
+            }
 
             /* ---------- CREDO INTERACTIVO ---------- */
             const creedCard = $('#creedCard');
