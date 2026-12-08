@@ -5769,6 +5769,14 @@
             visibility: visible;
             pointer-events: auto;
         }
+        .protected-section.locked .protected-lock.is-floating {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 900;
+            width: min(420px, calc(100% - 32px));
+        }
         .protected-lock i {
             font-size: 3rem;
             color: var(--primary-color);
@@ -9007,6 +9015,24 @@
 
             // Inicializar
             updateAuthUI();
+
+            // Mantener visible el mensaje de acceso restringido mientras la secci?n bloqueada est? en pantalla
+            const lockBox = document.getElementById('gradoLock');
+            const protectedSection = document.getElementById('programa-tecnico');
+            function updateLockFloat() {
+                if (!lockBox || !protectedSection) return;
+                const locked = protectedSection.classList.contains('locked');
+                const rect = protectedSection.getBoundingClientRect();
+                const inView = locked && rect.bottom > 140 && rect.top < window.innerHeight - 100;
+                lockBox.classList.toggle('is-floating', inView);
+            }
+            window.addEventListener('scroll', updateLockFloat, { passive: true });
+            window.addEventListener('resize', updateLockFloat);
+            if (protectedSection && 'MutationObserver' in window) {
+                new MutationObserver(updateLockFloat).observe(protectedSection, { attributes: true, attributeFilter: ['class'] });
+            }
+            updateLockFloat();
+            window.updateLockFloat = updateLockFloat;
 
         })();
 
