@@ -5955,22 +5955,23 @@
             flex: 0 0 auto;
             display: grid;
             place-items: center;
-            border: 2px solid #fff;
+            border: 2px solid rgba(197, 160, 89, 0.72);
             border-radius: 50%;
-            background: var(--auth-red);
-            color: #fff;
+            background: rgba(197, 160, 89, 0.14);
+            color: var(--gold-light);
             font-size: 1.5rem;
             font-weight: 700;
             line-height: 1;
             cursor: pointer;
-            box-shadow: 0 6px 18px rgba(255, 30, 38, 0.38);
-            transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+            transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
         }
 
         .admin-close:hover {
-            background: #d41119;
+            background: var(--auth-gold);
+            color: #17130a;
             transform: scale(1.07) rotate(90deg);
-            box-shadow: 0 9px 24px rgba(255, 30, 38, 0.5);
+            box-shadow: 0 9px 24px rgba(197, 160, 89, 0.38);
         }
 
         .admin-close:active {
@@ -5981,6 +5982,25 @@
             padding: 24px 26px 30px;
             overflow-y: auto;
             overscroll-behavior: contain;
+        }
+
+        .admin-view-hint {
+            display: flex;
+            align-items: flex-start;
+            gap: 9px;
+            margin: 0 0 18px;
+            padding: 11px 13px;
+            border: 1px solid rgba(197, 160, 89, 0.22);
+            border-radius: 10px;
+            background: rgba(197, 160, 89, 0.07);
+            color: #d8d4ca;
+            font-size: 0.78rem;
+            line-height: 1.5;
+        }
+
+        .admin-view-hint i {
+            margin-top: 2px;
+            color: var(--auth-gold);
         }
 
         .admin-stats {
@@ -7010,10 +7030,12 @@
                         <h2 id="gradesAdminTitle">Administración de usuarios</h2>
                     </div>
                 </div>
-                <button type="button" class="admin-close" id="gradesAdminClose" aria-label="Cerrar sesión de administrador" title="Cerrar sesión de administrador">&times;</button>
+                <button type="button" class="admin-close" id="gradesAdminClose" aria-label="Cerrar panel y volver a Grados" title="Cerrar panel y volver a Grados">&times;</button>
             </header>
 
             <div class="admin-body">
+                <p class="admin-view-hint"><i class="fas fa-circle-info" aria-hidden="true"></i><span>Este panel es solo para gestionar alumnos. Cierra con la X para volver a Grados sin cerrar tu sesión de instructor. Para salir por completo, usa <strong>Cerrar sesión</strong> en tu franja de bienvenida.</span></p>
+
                 <div class="admin-stats" aria-label="Resumen de usuarios">
                     <div class="admin-stat">
                         <strong id="adminStatTotal">0</strong>
@@ -10488,15 +10510,9 @@
             updateSessionUI();
             showToast(nextSession.role === 'admin' ? 'Bienvenido, Sensei Carlos Lagos' : 'Bienvenido, ' + nextSession.name);
 
-            if (nextSession.role === 'admin') {
-                openShell(adminShell);
-                renderAdmin();
-                setTimeout(() => {
-                    if (adminClose) adminClose.focus();
-                }, 80);
-            } else {
-                setTimeout(scrollToGrades, 80);
-            }
+            /* El instructor entra directo a Grados; el panel se abre con "Gestionar usuarios". */
+            if (nextSession.role === 'admin') renderAdmin();
+            setTimeout(scrollToGrades, 80);
         }, 160);
     }
 
@@ -10536,6 +10552,14 @@
         gradesSessionKicker.textContent = session.role === 'admin' ? 'Sesión de administrador' : 'Bienvenido';
         gradesSessionName.textContent = session.name;
         gradesOpenAdmin.hidden = session.role !== 'admin';
+    }
+
+    function closeAdminPanel() {
+        if (adminShell.classList.contains('is-open')) closeShell(adminShell);
+        if (session && session.role === 'admin') {
+            setTimeout(scrollToGrades, 80);
+            showToast('Panel cerrado. Ya puedes ver los Grados.');
+        }
     }
 
     function logout(options) {
@@ -10999,7 +11023,7 @@
         }
 
         if (adminClose) {
-            adminClose.addEventListener('click', () => logout({ returnHome: true }));
+            adminClose.addEventListener('click', closeAdminPanel);
         }
 
         if (adminAddForm) adminAddForm.addEventListener('submit', handleAddUser);
@@ -11062,6 +11086,11 @@
                 if (editShell.classList.contains('is-open')) {
                     event.preventDefault();
                     closeEditDialog();
+                    return;
+                }
+                if (adminShell.classList.contains('is-open')) {
+                    event.preventDefault();
+                    closeAdminPanel();
                     return;
                 }
                 if (loginShell.classList.contains('is-open')) {
